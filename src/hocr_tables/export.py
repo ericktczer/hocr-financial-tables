@@ -1,12 +1,23 @@
-"""F8. Escritura de los CSV ancho y largo.
+"""F8. Escritura de los CSV.
 
-Ambos van en UTF-8 con BOM (``utf-8-sig``) para que Excel muestre los acentos, y
+Dos familias de salida:
+
+* **Auditoría** (las que pide el ejercicio): ``<nombre>_wide.csv`` replica la
+  tabla visual y ``<nombre>_long.csv`` tiene un renglón por monto con su
+  procedencia (texto OCR, caja, validación, corrección).
+* **Análisis**: ``<nombre>_analitico.csv`` y el consolidado ``balances.csv``,
+  con un renglón por partida y periodo, **sin totales** y con el signo contable
+  aplicado, de modo que sumar por sección reproduce los totales del documento.
+
+Todos van en UTF-8 con BOM (``utf-8-sig``) para que Excel muestre los acentos, y
 los montos sin separadores de miles, con los decimales del documento.
 """
 
 from __future__ import annotations
 
 import logging
+import re
+from dataclasses import dataclass
 from pathlib import Path
 
 import pandas as pd
@@ -16,7 +27,7 @@ from hocr_tables.structure import Statement
 logger = logging.getLogger(__name__)
 
 ENCODING = "utf-8-sig"
-ROW_COLUMNS = ["panel", "seccion", "concepto", "nivel", "es_total", "nota"]
+ROW_COLUMNS = ["panel", "seccion", "subseccion", "concepto", "nivel", "es_total", "nota"]
 LONG_COLUMNS = [
     "archivo",
     *ROW_COLUMNS,
@@ -28,6 +39,27 @@ LONG_COLUMNS = [
     "validacion",
     "bbox",
 ]
+ANALYTIC_COLUMNS = [
+    "archivo",
+    "seccion",
+    "subseccion",
+    "concepto",
+    "concepto_estandar",
+    "periodo",
+    "valor",
+]
+CONSOLIDATED_NAME = "balances.csv"
+_SECTION_SEPARATOR = " > "
+_PERIOD_RE = re.compile(r"^((?:19|20)\d{2})(?:_|$)")
+
+
+@dataclass
+class CsvPaths:
+    """Rutas de los CSV de un archivo."""
+
+    wide: Path
+    long: Path
+    analytic: Path
 
 
 def wide_table(
@@ -44,7 +76,7 @@ def wide_table(
         El DataFrame en el orden de lectura del documento. Las celdas sin monto
         (incluidas las que en el PDF llevan "-") quedan vacías.
     """
-    rows = statement.rows
+    rows = _row_frame(statement)
     amounts = statement.cells.pivot_table(
         index="row_id", columns="columna", values="valor", aggfunc="first"
     ).reindex(columns=statement.columns)
@@ -69,17 +101,43 @@ def long_table(
         El DataFrame con las columnas de :data:`LONG_COLUMNS` (más
         ``concepto_estandar`` si se pidió), ordenado como el documento.
     """
-    order = {row_id: position for position, row_id in enumerate(statement.rows["row_id"])}
-    column_order = {name: position for position, name in enumerate(statement.columns)}
-    cells = statement.cells.assign(
-        _row=statement.cells["row_id"].map(order),
-        _column=statement.cells["columna"].map(column_order),
-    ).sort_values(["_row", "_column"])
-    table = cells.merge(statement.rows[["row_id", *ROW_COLUMNS]], on="row_id", how="left")
-    table["es_total"] = _cell_is_total(table)
+    table = _cells_with_rows(statement)
     table.insert(0, "archivo", file_name)
     table = _with_standard(table[["row_id", *LONG_COLUMNS]], standard_concepts)
     return table.drop(columns="row_id").reset_index(drop=True)
+
+
+def analytic_table(
+    statement: Statement, file_name: str, standard_concepts: dict[str, str] | None = None
+) -> pd.DataFrame:
+    """Tabla para análisis: un renglón por partida y periodo, sin totales.
+
+    * Solo entran montos que no son total ni subtotal (las "hojas"). Una cuenta
+      sin desglose, como EFECTIVO en 1E, sí entra.
+    * Los renglones que restan ("(Menos) Depreciación acumulada") van en
+      negativo, así que la suma por sección es igual al total del documento.
+    * ``periodo`` es el año de la columna: en tablas por rol (``2021_detalle``,
+      ``2021_subtotal``) ambas columnas se juntan en ``2021``.
+    * No lleva metadatos del OCR (caja, nivel, corrección): esos están en el
+      CSV largo.
+
+    Args:
+        statement: Estado validado (salida de F6).
+        file_name: Valor de la columna ``archivo``.
+        standard_concepts: ``{row_id: categoria}`` opcional del LLM; sin él,
+            ``concepto_estandar`` queda vacía.
+
+    Returns:
+        El DataFrame con las columnas de :data:`ANALYTIC_COLUMNS`.
+    """
+    table = _cells_with_rows(statement)
+    leaves = table[~table["es_total"] & table["valor"].notna()].copy()
+    subtracts = leaves["resta"].astype(bool) & (leaves["valor"] > 0)
+    leaves["valor"] = leaves["valor"].where(~subtracts, -leaves["valor"])
+    leaves["periodo"] = leaves["columna"].map(_period)
+    leaves["concepto_estandar"] = leaves["row_id"].map(standard_concepts or {})
+    leaves.insert(0, "archivo", file_name)
+    return leaves[ANALYTIC_COLUMNS].reset_index(drop=True)
 
 
 def write_csvs(
@@ -88,8 +146,8 @@ def write_csvs(
     stem: str,
     file_name: str,
     standard_concepts: dict[str, str] | None = None,
-) -> tuple[Path, Path]:
-    """Escribe ``<stem>_wide.csv`` y ``<stem>_long.csv``.
+) -> CsvPaths:
+    """Escribe ``<stem>_wide.csv``, ``<stem>_long.csv`` y ``<stem>_analitico.csv``.
 
     Args:
         statement: Estado validado.
@@ -99,21 +157,76 @@ def write_csvs(
         standard_concepts: ``{row_id: categoria}`` opcional del LLM.
 
     Returns:
-        Las rutas del CSV ancho y del largo.
+        Las rutas de los tres CSV.
     """
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     number_format = f"%.{statement.decimals}f"
-    wide_path = output_dir / f"{stem}_wide.csv"
-    long_path = output_dir / f"{stem}_long.csv"
+    paths = CsvPaths(
+        wide=output_dir / f"{stem}_wide.csv",
+        long=output_dir / f"{stem}_long.csv",
+        analytic=output_dir / f"{stem}_analitico.csv",
+    )
     wide_table(statement, standard_concepts).to_csv(
-        wide_path, index=False, encoding=ENCODING, float_format=number_format
+        paths.wide, index=False, encoding=ENCODING, float_format=number_format
     )
     long_table(statement, file_name, standard_concepts).to_csv(
-        long_path, index=False, encoding=ENCODING, float_format=number_format
+        paths.long, index=False, encoding=ENCODING, float_format=number_format
     )
-    logger.info("CSV escritos: %s, %s", wide_path, long_path)
-    return wide_path, long_path
+    analytic_table(statement, file_name, standard_concepts).to_csv(
+        paths.analytic, index=False, encoding=ENCODING, float_format=number_format
+    )
+    logger.info("CSV escritos: %s, %s, %s", paths.wide, paths.long, paths.analytic)
+    return paths
+
+
+def write_consolidated(analytic_paths: list[Path], output_dir: str | Path) -> Path:
+    """Junta los CSV analíticos de varios archivos en ``balances.csv``.
+
+    Se leen como texto para conservar los decimales de cada documento (0 en
+    1C y 3T, 2 en 1E).
+
+    Args:
+        analytic_paths: Rutas de ``<nombre>_analitico.csv``.
+        output_dir: Carpeta de salida.
+
+    Returns:
+        La ruta del consolidado.
+    """
+    tables = [pd.read_csv(path, encoding=ENCODING, dtype=str) for path in analytic_paths]
+    output = Path(output_dir) / CONSOLIDATED_NAME
+    pd.concat(tables, ignore_index=True).to_csv(output, index=False, encoding=ENCODING)
+    logger.info("Consolidado: %s (%d archivos)", output, len(tables))
+    return output
+
+
+def _row_frame(statement: Statement) -> pd.DataFrame:
+    """Renglones con la ruta de sección separada en ``seccion`` y ``subseccion``."""
+    rows = statement.rows.copy()
+    parts = rows["seccion"].str.split(_SECTION_SEPARATOR, n=1, expand=True)
+    rows["seccion"] = parts[0]
+    rows["subseccion"] = parts[1].fillna("") if parts.shape[1] > 1 else ""
+    return rows
+
+
+def _cells_with_rows(statement: Statement) -> pd.DataFrame:
+    """Un renglón por monto, en orden de lectura, con los datos de su renglón."""
+    order = {row_id: position for position, row_id in enumerate(statement.rows["row_id"])}
+    column_order = {name: position for position, name in enumerate(statement.columns)}
+    cells = statement.cells.assign(
+        _row=statement.cells["row_id"].map(order),
+        _column=statement.cells["columna"].map(column_order),
+    ).sort_values(["_row", "_column"])
+    rows = _row_frame(statement)[["row_id", *ROW_COLUMNS, "resta"]]
+    table = cells.merge(rows, on="row_id", how="left")
+    table["es_total"] = _cell_is_total(table)
+    return table
+
+
+def _period(column_name: str) -> str:
+    """Año de una columna de montos (``2021_detalle`` → ``2021``); vacío si no hay."""
+    match = _PERIOD_RE.match(column_name)
+    return match.group(1) if match else ""
 
 
 def _cell_is_total(table: pd.DataFrame) -> pd.Series:

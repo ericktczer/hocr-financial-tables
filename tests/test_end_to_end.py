@@ -14,7 +14,7 @@ import pandas as pd
 import pytest
 
 from hocr_tables import hocr_to_csv
-from hocr_tables.export import LONG_COLUMNS, ROW_COLUMNS
+from hocr_tables.export import ANALYTIC_COLUMNS, LONG_COLUMNS, ROW_COLUMNS, write_consolidated
 from hocr_tables.pipeline import process
 from hocr_tables.validation import VALIDATED
 
@@ -141,6 +141,44 @@ def _deeper_block_matches(long: pd.DataFrame, index: int) -> bool:
         if (abs(values[start:].cumsum() - total["valor"]) < 0.01).any():
             return True
     return False
+
+
+@pytest.mark.parametrize("stem", FILES)
+def test_analytic_leaves_add_up_to_document_totals(outputs, stem):
+    """Sumar las partidas del CSV analítico por sección reproduce el total del PDF."""
+    result = outputs[stem]
+    analytic = pd.read_csv(result.analytic_path, encoding="utf-8-sig", dtype={"periodo": str})
+    long = pd.read_csv(result.long_path, encoding="utf-8-sig")
+    long["periodo"] = long["columna"].astype(str).str[:4]
+    # El total de una sección es su último total (Total Activo, Total Pasivo y capital).
+    expected = long[long["es_total"]].groupby(["seccion", "periodo"])["valor"].last()
+    computed = analytic.groupby(["seccion", "periodo"])["valor"].sum()
+    assert not expected.empty
+    for key, total in expected.items():
+        assert math.isclose(computed[key], total, abs_tol=0.01), (
+            f"{key}: {computed[key]} != {total}"
+        )
+
+
+@pytest.mark.parametrize("stem", FILES)
+def test_analytic_has_no_totals_and_loses_no_item(outputs, stem):
+    result = outputs[stem]
+    analytic = pd.read_csv(result.analytic_path, encoding="utf-8-sig")
+    long = pd.read_csv(result.long_path, encoding="utf-8-sig")
+    assert list(analytic.columns) == ANALYTIC_COLUMNS
+    assert len(analytic) == int((~long["es_total"]).sum())
+    assert not analytic["concepto"].str.contains(r"\b(?:total|suma)\b", case=False).any()
+
+
+def test_consolidated_joins_all_files(tmp_path):
+    paths = [process(DATA / f"{stem}.hocr", tmp_path).analytic_path for stem in FILES]
+    consolidated = pd.read_csv(write_consolidated(paths, tmp_path), encoding="utf-8-sig")
+    assert sorted(consolidated["archivo"].unique()) == sorted(f"{stem}.hocr" for stem in FILES)
+    assert len(consolidated) == sum(len(pd.read_csv(path)) for path in paths)
+    # Conserva los decimales de cada documento.
+    raw = (tmp_path / "balances.csv").read_text(encoding="utf-8-sig")
+    assert ",2674339.73" in raw
+    assert ",101606\n" in raw
 
 
 def test_global_balance(outputs):

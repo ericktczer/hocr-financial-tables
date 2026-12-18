@@ -25,7 +25,8 @@ def hocr_to_csv(
 ) -> Path:
     """Reconstruye la tabla del estado financiero contenido en un archivo hOCR.
 
-    Escribe ``<nombre>_wide.csv``, ``<nombre>_long.csv`` y el reporte de
+    Escribe ``<nombre>_wide.csv`` y ``<nombre>_long.csv`` (auditoría),
+    ``<nombre>_analitico.csv`` (análisis, sin totales) y el reporte de
     validación ``<nombre>_reporte.md``, y devuelve la ruta del CSV ancho.
 
     Args:
@@ -53,6 +54,7 @@ class Result:
     report: ValidationReport
     wide_path: Path
     long_path: Path
+    analytic_path: Path
     report_path: Path
 
 
@@ -90,11 +92,11 @@ def process(
     if use_llm:
         standard_concepts = _standard_concepts(statement, map_to_standard)
 
-    wide_path, long_path = write_csvs(
-        statement, output_dir, stem, hocr_path.name, standard_concepts
-    )
+    paths = write_csvs(statement, output_dir, stem, hocr_path.name, standard_concepts)
     report_path = write_report(report, output_dir / f"{stem}_reporte.md")
-    return Result(statement, layout, page, report, wide_path, long_path, report_path)
+    return Result(
+        statement, layout, page, report, paths.wide, paths.long, paths.analytic, report_path
+    )
 
 
 def _standard_concepts(statement: Statement, mapper) -> dict[str, str] | None:

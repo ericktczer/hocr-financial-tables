@@ -53,7 +53,7 @@ reportes y overlays ya generados están en `output/` y `docs/img/`.
 **Línea de comandos**
 
 ```bash
-python -m hocr_tables data/*.hocr --out output/          # CSV + reporte de validación
+python -m hocr_tables data/*.hocr --out output/          # CSV, analítico, consolidado y reporte
 python -m hocr_tables data/*.hocr --out output/ --viz    # + overlay en docs/img/
 python -m hocr_tables data/*.hocr --out output/ --llm    # + concepto_estandar y revisor LLM
 ```
@@ -66,16 +66,50 @@ from hocr_tables import hocr_to_csv
 wide_path = hocr_to_csv("data/1C_5.hocr", output_dir="output", use_llm=False)
 ```
 
-Por archivo escribe:
+Hay dos familias de salida, para dos usos distintos:
 
-| Archivo | Contenido |
-|---|---|
-| `<nombre>_wide.csv` | La tabla como se ve: `panel, seccion, concepto, nivel, es_total, nota` y una columna por columna de montos (`2019`, `2018`; o `2021_detalle`, `2021_subtotal` cuando no hay año por columna). |
-| `<nombre>_long.csv` | Formato *tidy*, un renglón por monto: `archivo, panel, seccion, concepto, nivel, es_total, nota, columna, valor, valor_raw, corregido, metodo_correccion, validacion, bbox`. |
-| `<nombre>_reporte.md` | Identidades verificadas, correcciones con valor antes y después, pendientes. |
+| Archivo | Para qué | Contenido |
+|---|---|---|
+| `<nombre>_wide.csv` | Auditoría | La tabla como se ve en el PDF: un renglón por concepto (totales incluidos) y una columna por columna de montos (`2019`, `2018`; o `2021_detalle`, `2021_subtotal` cuando no hay año por columna). |
+| `<nombre>_long.csv` | Auditoría | Un renglón por monto, con su procedencia: texto leído por el OCR, ubicación en la página, validación y corrección. |
+| `<nombre>_reporte.md` | Auditoría | Identidades verificadas, correcciones con valor antes y después, pendientes. |
+| `<nombre>_analitico.csv` | **Análisis** | Un renglón por partida y periodo, **sin totales** y con el signo contable aplicado: sumar por sección reproduce los totales del documento. Sin metadatos del OCR. |
+| `balances.csv` | **Análisis** | Los analíticos de todos los archivos procesados, juntos (lo escribe la línea de comandos). |
 
 Los CSV van en UTF-8 con BOM (Excel muestra los acentos) y los montos sin separadores de
 miles. Una celda con "-" en el PDF queda vacía; solo al validar se cuenta como 0.
+
+Ejemplo de análisis:
+
+```python
+import pandas as pd
+
+balances = pd.read_csv("output/balances.csv", encoding="utf-8-sig")
+balances.groupby(["archivo", "seccion", "periodo"])["valor"].sum()      # = totales del PDF
+balances.pivot_table(index="concepto", columns="periodo", values="valor")  # comparar años
+```
+
+### Diccionario de campos
+
+| Campo | Archivos | Significado |
+|---|---|---|
+| `archivo` | long, analítico | hOCR de origen. |
+| `panel` | wide, long | Bloque de la página cuando activo y pasivo van lado a lado (`Activo`, `Pasivo`); `principal` si hay uno solo. |
+| `seccion` | todos | Sección principal tal como la titula el documento (`Activo`, `Pasivo y capital contable`). En 1E el documento titula `PASIVO` a todo el lado derecho, capital incluido; el capital se distingue por `subseccion`. |
+| `subseccion` | todos | Bloque dentro de la sección (`Activo circulante`, `Capital contable`); vacío si la partida cuelga directo de la sección. |
+| `concepto` | todos | Texto del renglón. Si un total no tiene etiqueta en el PDF, se nombra con su sección (`Total Activo circulante`). |
+| `concepto_estandar` | todos, con `--llm` | Categoría sugerida por Gemini de un catálogo cerrado. Es una sugerencia, sin verificación contable. |
+| `nivel` | wide, long | Profundidad visual del renglón por su sangría (0, 1, 2); en 1E también cuenta la columna (detalle está un nivel abajo de subtotal). |
+| `es_total` | wide, long | `True` si es total o subtotal: lo dice su etiqueta ("total", "suma") o su monto es la suma de los de arriba. En el CSV largo se evalúa por monto. |
+| `nota` | wide, long | Referencia a las notas de los estados financieros, por ejemplo `(Nota 4)`. |
+| `columna` | long | Columna de montos de origen (`2019`, `2021_detalle`). |
+| `periodo` | analítico | Año de la columna; en 1E, detalle y subtotal se juntan en `2021`. |
+| `valor` | long, analítico | Monto final. En el analítico, los renglones que restan ("(Menos) Depreciación") van en negativo. |
+| `valor_raw` | long | Texto tal como lo leyó el OCR (`2.667 111`). |
+| `corregido` | long | `True` si `valor` difiere de la lectura del OCR. |
+| `metodo_correccion` | long | Vacío si no se cambió; `checksum` (había dos lecturas posibles y la suma eligió), `confusion_ocr` (un dígito confundido, única corrección que cuadra todo el documento), `llm` (propuesta de Gemini verificada), `llm_rechazado` (Gemini propuso algo que no pasó la verificación; se conserva el original). |
+| `validacion` | long | `validado` (participa en una suma que cuadra), `no_cuadra` (total que no coincide), `sin_validar` (no se pudo comprobar). |
+| `bbox` | long | Ubicación del monto en la página, en píxeles: `x0 y0 x1 y1` (izquierda, arriba, derecha, abajo). Permite encontrarlo en el PDF. |
 
 **Capa LLM.** Lee la clave de `GEMINI_API_KEY` y el modelo de `GEMINI_MODEL` (por omisión
 `gemini-3.5-flash-lite`, verificado en la documentación oficial de Google). Las respuestas
@@ -86,7 +120,7 @@ aviso y sigue sin LLM.
 **Pruebas**
 
 ```bash
-uv run pytest        # 73 pruebas, ninguna llama a la API (las de punta a punta necesitan data/)
+uv run pytest        # 80 pruebas, ninguna llama a la API (las de punta a punta necesitan data/)
 uv run ruff check .
 ```
 
@@ -220,15 +254,15 @@ src/hocr_tables/
 ├── structure.py    # F5 conceptos, secciones, niveles, totales, reasignaciones
 ├── validation.py   # F6 identidades, checksum, confusiones, revisor LLM, reporte
 ├── llm.py          # F7 Gemini: revisor de bloques y catálogo (import perezoso)
-├── export.py       # F8 CSV ancho y largo
+├── export.py       # F8 CSV de auditoría (ancho y largo) y de análisis
 ├── pipeline.py     # hocr_to_csv
 ├── viz.py          # overlay de cajas sobre el PDF
 └── cli.py          # python -m hocr_tables
 data/               # insumos del ejercicio (no versionados)
-output/             # CSV y reportes generados
+output/             # CSV, analíticos, balances.csv y reportes generados
 docs/               # overlays y evidencia de la demo del LLM
 scripts/demo_llm.py # errores de OCR simulados para la demo
-tests/              # 73 pruebas, sin red
+tests/              # 80 pruebas, sin red
 ```
 
 ## 8. Nota de transparencia
@@ -236,4 +270,4 @@ tests/              # 73 pruebas, sin red
 Usé asistentes de IA (Claude Code) durante el desarrollo; revisé y aprobé las decisiones
 de diseño fase por fase. Cada resultado está verificado de tres formas
 independientes: las identidades contables, la comparación celda por celda contra los PDF
-renderizados y 73 pruebas automáticas que no dependen de ninguna API.
+renderizados y 80 pruebas automáticas que no dependen de ninguna API.

@@ -8,6 +8,7 @@ import logging
 import time
 from pathlib import Path
 
+from hocr_tables.export import write_consolidated
 from hocr_tables.pipeline import process
 
 logger = logging.getLogger("hocr_tables")
@@ -17,6 +18,8 @@ DEFAULT_OVERLAY_DIR = Path("docs/img")
 
 def main(argv: list[str] | None = None) -> int:
     """Procesa uno o varios hOCR y escribe CSV, reportes y, opcionalmente, overlays.
+
+    Además de los CSV por archivo, junta los analíticos en ``balances.csv``.
 
     Args:
         argv: Argumentos; por omisión, los de la línea de comandos.
@@ -40,6 +43,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     failures = 0
+    analytic_paths = []
     for path in paths:
         start = time.perf_counter()
         try:
@@ -62,8 +66,11 @@ def main(argv: list[str] | None = None) -> int:
             elapsed,
             result.wide_path,
         )
+        analytic_paths.append(result.analytic_path)
         if args.viz:
             _overlay(path, result, args.viz_dir)
+    if analytic_paths:
+        write_consolidated(analytic_paths, args.out)
     return 1 if failures else 0
 
 
