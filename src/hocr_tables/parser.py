@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import logging
 import re
+from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -195,7 +196,9 @@ def _same_row(first: dict, second: pd.Series | dict) -> bool:
     return overlap >= 0.5 * smaller
 
 
-def _right_neighbours(ordered: pd.DataFrame, index: int, current: dict, max_gap: float):
+def _right_neighbours(
+    ordered: pd.DataFrame, index: int, current: dict, max_gap: float
+) -> Iterator[int]:
     """Itera los vecinos a la derecha en el mismo renglón, dentro de ``max_gap``."""
     for other in range(index + 1, len(ordered)):
         candidate = ordered.loc[other]

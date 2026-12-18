@@ -308,6 +308,7 @@ class _Validator:
         report: ValidationReport,
         reviewer: Callable[[list, str], object] | None = None,
     ) -> None:
+        """Prepara el recorrido en orden de lectura (panel y posición vertical)."""
         self.reviewer = reviewer
         self.statement = statement
         self.cells = statement.cells
@@ -326,6 +327,7 @@ class _Validator:
     # Regla 1, misma columna -------------------------------------------------
 
     def _same_column(self, panel_rows: pd.DataFrame) -> None:
+        """Regla 1 en la misma columna, con una pila de montos pendientes por columna."""
         pending: dict[str, list[_Entry]] = {}
         # Se relee es_total: la regla entre columnas pudo marcar subtotales nuevos.
         panel_rows = self.rows.loc[panel_rows.index]
@@ -366,6 +368,7 @@ class _Validator:
     # Regla 1, entre columnas ------------------------------------------------
 
     def _cross_column(self, panel_rows: pd.DataFrame) -> None:
+        """Regla 1 entre columnas por rol: subtotales contra montos más profundos."""
         panel_cells = self.cells[self.cells["row_id"].isin(panel_rows["row_id"])]
         depths = panel_cells["profundidad"].dropna()
         if depths.empty or depths.nunique() < 2:
@@ -377,7 +380,15 @@ class _Validator:
                 continue
             self._check_block(cell_index, int(depth), panel_rows, panel_cells, positions)
 
-    def _check_block(self, cell_index, depth, panel_rows, panel_cells, positions) -> None:
+    def _check_block(
+        self,
+        cell_index: int,
+        depth: int,
+        panel_rows: pd.DataFrame,
+        panel_cells: pd.DataFrame,
+        positions: dict[str, int],
+    ) -> None:
+        """Valida un subtotal contra el bloque que termina o empieza en su renglón."""
         own_position = positions[self.cells.at[cell_index, "row_id"]]
         same_depth_positions = sorted(
             positions[row_id]
@@ -411,7 +422,10 @@ class _Validator:
         # Si no cuadra con ningún bloque, es una cuenta sin detalle (p. ej.
         # EFECTIVO): no es un error. Los totales se evalúan en la misma columna.
 
-    def _deeper_entries(self, rows: pd.DataFrame, panel_cells: pd.DataFrame, depth: int):
+    def _deeper_entries(
+        self, rows: pd.DataFrame, panel_cells: pd.DataFrame, depth: int
+    ) -> list[_Entry]:
+        """Montos de ``rows`` en columnas más profundas que ``depth``."""
         entries = []
         for _, row in rows.iterrows():
             for cell_index in self._cells_of(row["row_id"]):
@@ -422,9 +436,11 @@ class _Validator:
     # Utilidades -------------------------------------------------------------
 
     def _cells_of(self, row_id: str) -> list[int]:
+        """Índices de las celdas de un renglón."""
         return self.cells.index[self.cells["row_id"] == row_id].tolist()
 
     def _entry(self, cell_index: int, row: pd.Series) -> _Entry:
+        """Monto con sus lecturas candidatas y su signo contable."""
         candidates = self.cells.at[cell_index, "candidatas"] or (
             self.cells.at[cell_index, "valor"],
         )
@@ -543,7 +559,12 @@ class _Validator:
         return 0
 
     def _accept(
-        self, block, total, solution, identity: str, correction_method: str = "checksum"
+        self,
+        block: list[_Entry],
+        total: _Entry,
+        solution: tuple[tuple[float, ...], float],
+        identity: str,
+        correction_method: str = "checksum",
     ) -> None:
         """Marca el bloque como validado y registra los montos que cambiaron."""
         chosen = [*solution[0], solution[1]]
@@ -579,6 +600,7 @@ class _Validator:
             self.report.identidades_fallidas.remove(identity)
 
     def _fail(self, total: _Entry, message: str) -> None:
+        """Marca un total como ``no_cuadra``, salvo que otra identidad ya lo validó."""
         if self.cells.at[total.cell, "validacion"] != VALIDATED:
             self.cells.at[total.cell, "validacion"] = FAILED
             self.report.identidades_fallidas.append(message)

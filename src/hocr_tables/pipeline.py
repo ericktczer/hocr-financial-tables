@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -99,7 +100,9 @@ def process(
     )
 
 
-def _standard_concepts(statement: Statement, mapper) -> dict[str, str] | None:
+def _standard_concepts(
+    statement: Statement, mapper: Callable[[list[str]], dict[str, str]]
+) -> dict[str, str] | None:
     """``{row_id: categoria}`` a partir del concepto y su sección."""
     rows = statement.rows
     keys = rows["concepto"] + " [sección: " + rows["seccion"] + "]"

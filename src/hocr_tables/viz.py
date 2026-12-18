@@ -57,7 +57,8 @@ def render_overlay(
     axes.imshow(image)
     axes.set_axis_off()
 
-    def draw(token, color, line_width=1.2, fill=False):
+    def draw(token: tuple, color: str, line_width: float = 1.2, fill: bool = False) -> None:
+        """Dibuja la caja de un token, escalada al tamaño de la imagen."""
         axes.add_patch(
             patches.Rectangle(
                 (token.x0 * scale_x, token.y0 * scale_y),

@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 
 from hocr_tables.export import write_consolidated
-from hocr_tables.pipeline import process
+from hocr_tables.pipeline import Result, process
 
 logger = logging.getLogger("hocr_tables")
 
@@ -128,7 +128,7 @@ def find_pdf(hocr_path: Path) -> Path | None:
     return max(candidates, key=lambda pdf: len(pdf.stem), default=None)
 
 
-def _overlay(hocr_path: Path, result, overlay_dir: str) -> None:
+def _overlay(hocr_path: Path, result: Result, overlay_dir: str) -> None:
     """Escribe el overlay si hay PDF y las dependencias de ``[viz]``."""
     pdf_path = find_pdf(hocr_path)
     if pdf_path is None:

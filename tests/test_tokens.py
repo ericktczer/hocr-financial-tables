@@ -76,6 +76,23 @@ def test_currency_noise_uses_geometry() -> None:
     assert categories == [NUM, NUM, NUM, CURRENCY_NOISE, CURRENCY_NOISE, CURRENCY_NOISE]
 
 
+@pytest.mark.parametrize("reading", ["$", "EA", "SA", "S", "ES", "69", "555", "5959", "6999"])
+@pytest.mark.parametrize("shape", ["invertida", "angosta"])
+def test_every_known_dollar_misreading_is_noise(reading: str, shape: str) -> None:
+    """Todas las lecturas del ``$`` de la sección 2.3, con caja invertida o angosta."""
+    inverted = shape == "invertida"
+    # Angosta: 8 px por carácter, frente a ~19 px por dígito de los montos reales.
+    width = 8 * len(reading)
+    words = _words(
+        [
+            ("101,606", 1745, 778, 1877, 806, False),
+            ("2,996,485", 1710, 826, 1876, 860, False),
+            (reading, 1600, 900, 1600 + width, 930, inverted),
+        ]
+    )
+    assert classify_tokens(words)["categoria"].tolist()[-1] == CURRENCY_NOISE
+
+
 def test_merge_split_number_and_not_neighbour_label() -> None:
     """Las piezas de un monto se unen; la etiqueta del panel vecino no."""
     words = _words(

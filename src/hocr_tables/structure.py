@@ -25,7 +25,7 @@ from dataclasses import dataclass, field
 import numpy as np
 import pandas as pd
 
-from hocr_tables.layout import Layout
+from hocr_tables.layout import AmountColumn, Layout
 from hocr_tables.tokens import CURRENCY_NOISE, NOTE, NUM, TEXT, infer_decimals, parse_amount
 
 logger = logging.getLogger(__name__)
@@ -119,7 +119,7 @@ def clean_label(words: list[str]) -> str:
     return label.strip()
 
 
-def _depth(column, layout: Layout) -> int | None:
+def _depth(column: AmountColumn, layout: Layout) -> int | None:
     """Profundidad de una columna sin año: 0 = subtotal (la más a la derecha)."""
     if column.header:
         return None

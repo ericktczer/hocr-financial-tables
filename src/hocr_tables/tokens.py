@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import itertools
 import re
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -184,7 +185,9 @@ def classify_tokens(words: pd.DataFrame) -> pd.DataFrame:
     return classified
 
 
-def resolve_combinations(candidate_lists: list[tuple[float, ...]], limit: int = 4096):
+def resolve_combinations(
+    candidate_lists: list[tuple[float, ...]], limit: int = 4096
+) -> Iterator[tuple[float, ...]]:
     """Itera sobre las combinaciones de lecturas candidatas, con un tope.
 
     Args:
