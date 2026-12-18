@@ -23,6 +23,12 @@ DATA = ROOT / "data"
 FILES = ("1C_5", "3T_4", "1E_1")
 EMPTY = None  # Celda con "-" en el PDF: vacía en el CSV.
 
+# Los insumos del ejercicio no se versionan; sin ellos estas pruebas se omiten.
+pytestmark = pytest.mark.skipif(
+    not all((DATA / f"{stem}.hocr").exists() for stem in FILES),
+    reason="faltan los archivos hOCR del ejercicio en data/",
+)
+
 # (archivo, concepto, columna, valor esperado, caso que protege)
 GOLDEN = [
     ("1C_5", "Participación de los trabajadores en las utilidades", "2018", 166380, "6/8"),

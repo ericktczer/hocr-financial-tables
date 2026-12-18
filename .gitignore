@@ -10,4 +10,5 @@ __pycache__/
 
 # Material de trabajo que no forma parte de la entrega
 referencia/
+data/
 PLAN_CLAUDE_CODE.md

@@ -45,6 +45,11 @@ uv sync --extra viz --extra llm           # overlays y capa Gemini (opcionales)
 
 O con pip: `pip install -e ".[viz,llm]"`.
 
+**Insumos.** Los archivos del ejercicio no se publican en este repositorio. Para
+reproducir los resultados, copia en `data/` los hOCR (`1C_5.hocr`, `3T_4.hocr`,
+`1E_1.hocr`) y, para los overlays, los PDF (`1C.PDF`, `3T.pdf`, `1E.pdf`). Los CSV,
+reportes y overlays ya generados están en `output/` y `docs/img/`.
+
 **Línea de comandos**
 
 ```bash
@@ -81,7 +86,7 @@ aviso y sigue sin LLM.
 **Pruebas**
 
 ```bash
-uv run pytest        # 73 pruebas, ninguna llama a la API
+uv run pytest        # 73 pruebas, ninguna llama a la API (las de punta a punta necesitan data/)
 uv run ruff check .
 ```
 
@@ -219,7 +224,7 @@ src/hocr_tables/
 ├── pipeline.py     # hocr_to_csv
 ├── viz.py          # overlay de cajas sobre el PDF
 └── cli.py          # python -m hocr_tables
-data/               # insumos del ejercicio
+data/               # insumos del ejercicio (no versionados)
 output/             # CSV y reportes generados
 docs/               # overlays y evidencia de la demo del LLM
 scripts/demo_llm.py # errores de OCR simulados para la demo
