@@ -85,6 +85,8 @@ def build_statement(layout: Layout) -> Statement:
     raw_rows, raw_cells = _collect_rows(tokens, column_names, decimals)
     rows = pd.DataFrame(raw_rows)
     cells = pd.DataFrame(raw_cells)
+    # Profundidad de la columna (0 = subtotal) en tablas sin años; None con años.
+    cells["profundidad"] = cells["column_key"].map(role_columns)
     rows, cells = _merge_multiline_labels(rows, cells)
 
     rows["nivel"] = _indent_levels(rows, layout.median_height)
