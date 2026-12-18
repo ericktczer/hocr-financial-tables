@@ -1,0 +1,172 @@
+{
+ "mapeo": [
+  {
+   "concepto": "- (-) MENOS [sección: ACTIVO > (-) MENOS]",
+   "concepto_estandar": "otro"
+  },
+  {
+   "concepto": "ACREEDORES DIVERSOS Y OTRAS CUENTAS POR PAGAR [sección: PASIVO > OTRAS CUENTAS POR PAGAR]",
+   "concepto_estandar": "otras_cuentas_por_pagar"
+  },
+  {
+   "concepto": "ACTIVO [sección: ACTIVO]",
+   "concepto_estandar": "encabezado"
+  },
+  {
+   "concepto": "BIENES ADJUDICADOS [sección: ACTIVO]",
+   "concepto_estandar": "otros_activos_circulantes"
+  },
+  {
+   "concepto": "CAPITAL CONTABLE [sección: PASIVO > CAPITAL CONTABLE]",
+   "concepto_estandar": "encabezado"
+  },
+  {
+   "concepto": "CAPITAL CONTRIBUIDO [sección: PASIVO > CAPITAL CONTRIBUIDO]",
+   "concepto_estandar": "encabezado"
+  },
+  {
+   "concepto": "CAPITAL GANADO [sección: PASIVO > CAPITAL GANADO]",
+   "concepto_estandar": "encabezado"
+  },
+  {
+   "concepto": "CAPITAL SOCIAL [sección: PASIVO > CAPITAL CONTRIBUIDO]",
+   "concepto_estandar": "capital_social"
+  },
+  {
+   "concepto": "CARTERA DE CREDITO CASTIGADA [sección: ACTIVO > CARTERA DE CREDITO VENCIDA]",
+   "concepto_estandar": "cartera_de_credito"
+  },
+  {
+   "concepto": "CARTERA DE CREDITO VENCIDA [sección: ACTIVO > CARTERA DE CREDITO VENCIDA]",
+   "concepto_estandar": "cartera_de_credito"
+  },
+  {
+   "concepto": "CARTERA DE CREDITO VIGENTE [sección: ACTIVO]",
+   "concepto_estandar": "cartera_de_credito"
+  },
+  {
+   "concepto": "CLIENTES [sección: ACTIVO]",
+   "concepto_estandar": "cuentas_por_cobrar"
+  },
+  {
+   "concepto": "CREDITOS DIFERIDOS [sección: PASIVO > OTRAS CUENTAS POR PAGAR]",
+   "concepto_estandar": "otros_pasivos"
+  },
+  {
+   "concepto": "DE CORTO PLAZO [sección: PASIVO > PRESTAMOS BANCARIOS Y DE OTROS ORGANISMOS]",
+   "concepto_estandar": "pasivo_bancario"
+  },
+  {
+   "concepto": "DE LARGO PLAZO [sección: PASIVO > PRESTAMOS BANCARIOS Y DE OTROS ORGANISMOS]",
+   "concepto_estandar": "pasivo_bancario"
+  },
+  {
+   "concepto": "DEPOSITOS A PLAZO [sección: PASIVO > DEPOSITOS A PLAZO]",
+   "concepto_estandar": "depositos"
+  },
+  {
+   "concepto": "DEPOSITOS DE EXIGIBILIDAD INMEDIATA [sección: PASIVO > DEPOSITOS DE EXIGIBILIDAD INMEDIATA]",
+   "concepto_estandar": "depositos"
+  },
+  {
+   "concepto": "DEPOSITOS [sección: PASIVO > DEPOSITOS]",
+   "concepto_estandar": "depositos"
+  },
+  {
+   "concepto": "EFECTIVO [sección: ACTIVO]",
+   "concepto_estandar": "efectivo_y_equivalentes"
+  },
+  {
+   "concepto": "ESTIMACION PREVENTIVA PARA RIESGOS CREDITICIOS [sección: ACTIVO > CARTERA DE CREDITO VENCIDA]",
+   "concepto_estandar": "estimacion_para_incobrables"
+  },
+  {
+   "concepto": "IMPUESTOS ACREDITABLES [sección: ACTIVO]",
+   "concepto_estandar": "impuestos_por_recuperar"
+  },
+  {
+   "concepto": "INMUEBLES, MOBILIARIO Y EQUIPO (NETO) [sección: ACTIVO]",
+   "concepto_estandar": "propiedades_planta_y_equipo"
+  },
+  {
+   "concepto": "INVENTARIOS [sección: ACTIVO]",
+   "concepto_estandar": "inventarios"
+  },
+  {
+   "concepto": "INVERSIONES EN VALORES [sección: ACTIVO]",
+   "concepto_estandar": "inversiones_temporales"
+  },
+  {
+   "concepto": "ISR Y PTU POR PAGAR [sección: PASIVO > OTRAS CUENTAS POR PAGAR]",
+   "concepto_estandar": "impuestos_por_pagar"
+  },
+  {
+   "concepto": "OTRAS CUENTAS POR COBRAR [sección: ACTIVO]",
+   "concepto_estandar": "cuentas_por_cobrar"
+  },
+  {
+   "concepto": "OTRAS CUENTAS POR PAGAR [sección: PASIVO > OTRAS CUENTAS POR PAGAR]",
+   "concepto_estandar": "otras_cuentas_por_pagar"
+  },
+  {
+   "concepto": "OTROS ACTIVOS [sección: ACTIVO > OTROS ACTIVOS]",
+   "concepto_estandar": "intangibles_y_otros_activos"
+  },
+  {
+   "concepto": "OTROS ACTIVOS, CARGOS DIFERIDOS E INTANGIBLES [sección: ACTIVO > OTROS ACTIVOS, CARGOS DIFERIDOS E INTANGIBLES]",
+   "concepto_estandar": "intangibles_y_otros_activos"
+  },
+  {
+   "concepto": "PASIVO [sección: PASIVO]",
+   "concepto_estandar": "encabezado"
+  },
+  {
+   "concepto": "PRESTAMOS BANCARIOS Y DE OTROS ORGANISMOS [sección: PASIVO > PRESTAMOS BANCARIOS Y DE OTROS ORGANISMOS]",
+   "concepto_estandar": "pasivo_bancario"
+  },
+  {
+   "concepto": "RESERVAS DE CAPITAL [sección: PASIVO > CAPITAL GANADO]",
+   "concepto_estandar": "reservas_y_primas"
+  },
+  {
+   "concepto": "RESULTADO DE EJERCICIOS ANTERIORES [sección: PASIVO > CAPITAL GANADO]",
+   "concepto_estandar": "resultados_acumulados"
+  },
+  {
+   "concepto": "RESULTADO NETO [sección: PASIVO > CAPITAL GANADO]",
+   "concepto_estandar": "resultado_del_ejercicio"
+  },
+  {
+   "concepto": "TITULOS CON FINES DE NEGOCIACION [sección: ACTIVO]",
+   "concepto_estandar": "inversiones_temporales"
+  },
+  {
+   "concepto": "TITULOS CONSERVADOS A VENCIMIENTO [sección: ACTIVO]",
+   "concepto_estandar": "inversiones_temporales"
+  },
+  {
+   "concepto": "TITULOS DISPONIBLES PARA LA VENTA [sección: ACTIVO]",
+   "concepto_estandar": "inversiones_temporales"
+  },
+  {
+   "concepto": "TOTAL ACTIVO [sección: ACTIVO]",
+   "concepto_estandar": "total_activo"
+  },
+  {
+   "concepto": "TOTAL CAPITAL CONTABLE [sección: PASIVO]",
+   "concepto_estandar": "total_capital"
+  },
+  {
+   "concepto": "TOTAL CARTERA DE CREDITO (NETO) [sección: ACTIVO]",
+   "concepto_estandar": "cartera_de_credito"
+  },
+  {
+   "concepto": "TOTAL PASIVO Y CAPITAL CONTABLE [sección: PASIVO]",
+   "concepto_estandar": "total_pasivo_y_capital"
+  },
+  {
+   "concepto": "TOTAL PASIVO [sección: PASIVO]",
+   "concepto_estandar": "total_pasivo"
+  }
+ ]
+}

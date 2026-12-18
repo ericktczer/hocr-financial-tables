@@ -1,0 +1,120 @@
+{
+ "mapeo": [
+  {
+   "concepto": "- (Menos) Depreciación acumulada [sección: ACTIVO]",
+   "concepto_estandar": "depreciacion_acumulada"
+  },
+  {
+   "concepto": "ACTIVO [sección: ACTIVO]",
+   "concepto_estandar": "encabezado"
+  },
+  {
+   "concepto": "Activo Circulante [sección: ACTIVO > Activo Circulante]",
+   "concepto_estandar": "encabezado"
+  },
+  {
+   "concepto": "Activo Largo Plazo [sección: ACTIVO > Activo Largo Plazo]",
+   "concepto_estandar": "encabezado"
+  },
+  {
+   "concepto": "Clientes [sección: ACTIVO > Activo Circulante]",
+   "concepto_estandar": "cuentas_por_cobrar"
+  },
+  {
+   "concepto": "Construccion en proceso [sección: ACTIVO > PROPIEDAD, PLANTA Y EQUIPO]",
+   "concepto_estandar": "propiedades_planta_y_equipo"
+  },
+  {
+   "concepto": "Edificios [sección: ACTIVO > PROPIEDAD, PLANTA Y EQUIPO]",
+   "concepto_estandar": "propiedades_planta_y_equipo"
+  },
+  {
+   "concepto": "Efectivo, equivalentes de efectivo y efectivo restringido [sección: ACTIVO > Activo Circulante]",
+   "concepto_estandar": "efectivo_y_equivalentes"
+  },
+  {
+   "concepto": "Equipo de cómputo [sección: ACTIVO > PROPIEDAD, PLANTA Y EQUIPO]",
+   "concepto_estandar": "propiedades_planta_y_equipo"
+  },
+  {
+   "concepto": "Equipo de transporte [sección: ACTIVO > PROPIEDAD, PLANTA Y EQUIPO]",
+   "concepto_estandar": "propiedades_planta_y_equipo"
+  },
+  {
+   "concepto": "Gastos de Instalacion [sección: ACTIVO > PROPIEDAD, PLANTA Y EQUIPO]",
+   "concepto_estandar": "propiedades_planta_y_equipo"
+  },
+  {
+   "concepto": "Herramientas [sección: ACTIVO > PROPIEDAD, PLANTA Y EQUIPO]",
+   "concepto_estandar": "propiedades_planta_y_equipo"
+  },
+  {
+   "concepto": "Impuesto a la utilidad diferido [sección: ACTIVO > Activo Largo Plazo]",
+   "concepto_estandar": "impuestos_diferidos_activo"
+  },
+  {
+   "concepto": "Impuetos por recuperar [sección: ACTIVO > Activo Circulante]",
+   "concepto_estandar": "impuestos_por_recuperar"
+  },
+  {
+   "concepto": "Inventarios [sección: ACTIVO > Activo Circulante]",
+   "concepto_estandar": "inventarios"
+  },
+  {
+   "concepto": "MENOS: DEPRECIACIÓN ACUMULADA [sección: ACTIVO > PROPIEDAD, PLANTA Y EQUIPO]",
+   "concepto_estandar": "depreciacion_acumulada"
+  },
+  {
+   "concepto": "Maquinaria y equipo [sección: ACTIVO > PROPIEDAD, PLANTA Y EQUIPO]",
+   "concepto_estandar": "propiedades_planta_y_equipo"
+  },
+  {
+   "concepto": "Mobiliario y equipo de oficina [sección: ACTIVO > PROPIEDAD, PLANTA Y EQUIPO]",
+   "concepto_estandar": "propiedades_planta_y_equipo"
+  },
+  {
+   "concepto": "Otros Activos a corto plazo [sección: ACTIVO > Activo Circulante]",
+   "concepto_estandar": "otros_activos_circulantes"
+  },
+  {
+   "concepto": "Otros activos intangibles [sección: ACTIVO > Activo Largo Plazo]",
+   "concepto_estandar": "intangibles_y_otros_activos"
+  },
+  {
+   "concepto": "PROPIEDAD, PLANTA Y EQUIPO [sección: ACTIVO > PROPIEDAD, PLANTA Y EQUIPO]",
+   "concepto_estandar": "encabezado"
+  },
+  {
+   "concepto": "Pagos anticipados [sección: ACTIVO > Activo Circulante]",
+   "concepto_estandar": "pagos_anticipados"
+  },
+  {
+   "concepto": "Partes Relacionadas [sección: ACTIVO > Activo Circulante]",
+   "concepto_estandar": "partes_relacionadas_por_cobrar"
+  },
+  {
+   "concepto": "Suma Propiedad, Planta y Equipo Neto [sección: ACTIVO]",
+   "concepto_estandar": "propiedades_planta_y_equipo"
+  },
+  {
+   "concepto": "Terrenos [sección: ACTIVO > PROPIEDAD, PLANTA Y EQUIPO]",
+   "concepto_estandar": "propiedades_planta_y_equipo"
+  },
+  {
+   "concepto": "Total PROPIEDAD, PLANTA Y EQUIPO [sección: ACTIVO > PROPIEDAD, PLANTA Y EQUIPO]",
+   "concepto_estandar": "propiedades_planta_y_equipo"
+  },
+  {
+   "concepto": "Total de Activo Circulante [sección: ACTIVO > Activo Circulante]",
+   "concepto_estandar": "total_activo_circulante"
+  },
+  {
+   "concepto": "Total de Activo [sección: ACTIVO]",
+   "concepto_estandar": "total_activo"
+  },
+  {
+   "concepto": "Total de Activo a Largo Plazo [sección: ACTIVO > Activo Largo Plazo]",
+   "concepto_estandar": "total_activo_no_circulante"
+  }
+ ]
+}

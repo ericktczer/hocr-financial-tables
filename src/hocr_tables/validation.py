@@ -25,6 +25,7 @@ from __future__ import annotations
 import itertools
 import logging
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -39,6 +40,7 @@ VALIDATED = "validado"
 FAILED = "no_cuadra"
 UNCHECKED = "sin_validar"
 MAX_COMBINATIONS = 4096
+LLM_WINDOW = 12  # Montos de arriba que se mandan al revisor LLM, como máximo.
 
 _ASSETS_RE = re.compile(r"^activo", re.IGNORECASE)
 _LIABILITIES_RE = re.compile(r"^pasivo", re.IGNORECASE)
@@ -69,6 +71,7 @@ class ValidationReport:
     identidades_fallidas: list[str] = field(default_factory=list)
     correcciones: list[Correction] = field(default_factory=list)
     ambiguos_resueltos: list[str] = field(default_factory=list)
+    llm_revisiones: list[str] = field(default_factory=list)
     cuadre_global: str = "no aplica"
 
     @property
@@ -109,6 +112,8 @@ class ValidationReport:
             lines.append("Ninguna.")
         lines += ["", "## Lecturas ambiguas confirmadas por una identidad", ""]
         lines += [f"- {item}" for item in self.ambiguos_resueltos] or ["Ninguna."]
+        lines += ["", "## Revisiones del LLM (solo bloques que no cuadraban)", ""]
+        lines += [f"- {item}" for item in self.llm_revisiones] or ["Ninguna."]
         lines += ["", "## Pendientes (no cuadran)", ""]
         lines += [f"- {item}" for item in self.identidades_fallidas] or ["Ninguno."]
         lines += ["", "## Identidades verificadas", ""]
@@ -116,7 +121,11 @@ class ValidationReport:
         return "\n".join(lines) + "\n"
 
 
-def validate(statement: Statement, file_name: str = "") -> ValidationReport:
+def validate(
+    statement: Statement,
+    file_name: str = "",
+    reviewer: Callable[[list, str], object] | None = None,
+) -> ValidationReport:
     """Valida el estado y aplica autocorrecciones in situ.
 
     Agrega a ``statement.cells`` las columnas ``validacion``, ``corregido`` y
@@ -125,6 +134,9 @@ def validate(statement: Statement, file_name: str = "") -> ValidationReport:
     Args:
         statement: Salida de F5.
         file_name: Nombre del archivo, para el reporte.
+        reviewer: Revisor opcional (``llm.review_block``) que se invoca solo con
+            los bloques que no cuadran ni con la autocorrección por checksum.
+            Su propuesta se vuelve a validar aquí y solo se acepta si cuadra.
 
     Returns:
         El :class:`ValidationReport` del archivo.
@@ -140,7 +152,7 @@ def validate(statement: Statement, file_name: str = "") -> ValidationReport:
         montos=len(cells),
         validados=0,
     )
-    validator = _Validator(statement, report)
+    validator = _Validator(statement, report, reviewer)
     validator.run()
 
     report.validados = int((cells["validacion"] == VALIDATED).sum())
@@ -180,7 +192,13 @@ class _Entry:
 class _Validator:
     """Recorre los renglones en orden de lectura y evalúa las identidades."""
 
-    def __init__(self, statement: Statement, report: ValidationReport) -> None:
+    def __init__(
+        self,
+        statement: Statement,
+        report: ValidationReport,
+        reviewer: Callable[[list, str], object] | None = None,
+    ) -> None:
+        self.reviewer = reviewer
         self.statement = statement
         self.cells = statement.cells
         self.report = report
@@ -218,7 +236,11 @@ class _Validator:
             block = stack[-size:]
             solution = _solve(block, total, self.tolerance)
             if solution is not None:
-                self._accept(block, total, solution, f"{row['concepto']} [{column}]", "suma")
+                self._accept(block, total, solution, f"{row['concepto']} [{column}]")
+                return size
+        if self.reviewer is not None and self.cells.at[total.cell, "validacion"] != VALIDATED:
+            size = self._llm_review(stack, total, row, column)
+            if size:
                 return size
         if self.cells.at[total.cell, "validacion"] != VALIDATED:
             self._fail(
@@ -266,7 +288,7 @@ class _Validator:
                 continue
             solution = _solve(block, total, self.tolerance, minimum=1)
             if solution is not None:
-                self._accept(block, total, solution, f"{label} (subtotal {where})", "suma")
+                self._accept(block, total, solution, f"{label} (subtotal {where})")
                 # Un monto que resulta ser la suma de su detalle es un subtotal.
                 for frame in (self.rows, self.statement.rows):
                     frame.loc[frame["row_id"] == row["row_id"], "es_total"] = True
@@ -296,7 +318,82 @@ class _Validator:
         resta = bool(row["resta"]) and candidates[0] > 0
         return _Entry(cell=cell_index, candidates=tuple(candidates), sign=-1.0 if resta else 1.0)
 
-    def _accept(self, block, total, solution, identity: str, method: str) -> None:
+    def _llm_review(self, stack: list[_Entry], total: _Entry, row: pd.Series, column: str) -> int:
+        """Pide al revisor LLM una propuesta y la acepta solo si cuadra.
+
+        Se manda únicamente el bloque cercano (hasta ``LLM_WINDOW`` montos de
+        arriba y el total), nunca el documento.
+
+        Returns:
+            El tamaño del bloque que cuadró con la propuesta, o 0.
+        """
+        from hocr_tables.llm import BlockToken
+
+        window = stack[-LLM_WINDOW:]
+        entries = [*window, total]
+        tokens = [
+            BlockToken(
+                indice=position,
+                concepto=str(self.concepts[self.cells.at[entry.cell, "row_id"]]),
+                texto_ocr=str(self.cells.at[entry.cell, "valor_raw"]),
+                valor_leido=float(entry.candidates[0]),
+                bbox=str(self.cells.at[entry.cell, "bbox"]),
+                es_total=entry is total,
+            )
+            for position, entry in enumerate(entries)
+        ]
+        subtractions = [str(i) for i, entry in enumerate(window) if entry.sign < 0]
+        context = (
+            f"El total '{row['concepto']}' (columna {column}, índice {len(window)}) debería "
+            f"ser igual a la suma de los últimos k montos anteriores (k ≥ 2, contiguos, "
+            f"terminando en el índice {len(window) - 1}), con tolerancia de "
+            f"{self.statement.tolerance}. "
+            + (f"Los índices {', '.join(subtractions)} se restan. " if subtractions else "")
+            + "Hoy no cuadra con ninguna k."
+        )
+        proposal = self.reviewer(tokens, context)
+        identity = f"{row['concepto']} [{column}]"
+        if proposal is None or not proposal.correcciones:
+            self.report.llm_revisiones.append(f"{identity}: el LLM no propuso corrección")
+            return 0
+
+        proposed = {item.indice: item for item in proposal.correcciones}
+        revised = [
+            _Entry(entry.cell, (proposed[i].valor_propuesto,), entry.sign)
+            if i in proposed
+            else entry
+            for i, entry in enumerate(entries)
+        ]
+        revised_block, revised_total = revised[:-1], revised[-1]
+        for size in range(2, len(revised_block) + 1):
+            solution = _solve(revised_block[-size:], revised_total, self.tolerance)
+            if solution is not None:
+                reasons = "; ".join(
+                    f"{tokens[i].texto_ocr} → {item.valor_propuesto:,.2f}: {item.justificacion}"
+                    for i, item in proposed.items()
+                )
+                self._accept(
+                    revised_block[-size:],
+                    revised_total,
+                    solution,
+                    f"{identity} (propuesta LLM re-validada: {reasons})",
+                    correction_method="llm",
+                )
+                self.report.llm_revisiones.append(f"{identity}: propuesta ACEPTADA ({reasons})")
+                return size
+
+        for index in proposed:
+            if index < len(entries):
+                self.cells.at[entries[index].cell, "metodo_correccion"] = "llm_rechazado"
+        self.report.llm_revisiones.append(
+            f"{identity}: propuesta RECHAZADA, no cuadra al re-validar "
+            f"({', '.join(f'{p.valor_propuesto:,.2f}' for p in proposed.values())})"
+        )
+        return 0
+
+    def _accept(
+        self, block, total, solution, identity: str, correction_method: str = "checksum"
+    ) -> None:
         """Marca el bloque como validado y registra los montos que cambiaron."""
         chosen = [*solution[0], solution[1]]
         for entry, value in zip([*block, total], chosen, strict=True):
@@ -313,7 +410,7 @@ class _Validator:
             if abs(value - original) > 1e-9:
                 self.cells.at[entry.cell, "valor"] = value
                 self.cells.at[entry.cell, "corregido"] = True
-                self.cells.at[entry.cell, "metodo_correccion"] = "checksum"
+                self.cells.at[entry.cell, "metodo_correccion"] = correction_method
                 self.report.correcciones.append(
                     Correction(
                         concepto=self.concepts[self.cells.at[entry.cell, "row_id"]],
@@ -321,7 +418,7 @@ class _Validator:
                         valor_raw=self.cells.at[entry.cell, "valor_raw"],
                         antes=original,
                         despues=value,
-                        metodo="checksum",
+                        metodo=correction_method,
                         identidad=identity,
                     )
                 )

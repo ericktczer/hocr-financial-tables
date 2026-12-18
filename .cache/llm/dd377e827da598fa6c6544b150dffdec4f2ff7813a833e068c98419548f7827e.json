@@ -1,0 +1,156 @@
+{
+ "mapeo": [
+  {
+   "concepto": "Activo [sección: Activo]",
+   "concepto_estandar": "encabezado"
+  },
+  {
+   "concepto": "Activo circulante: [sección: Activo > Activo circulante]",
+   "concepto_estandar": "encabezado"
+  },
+  {
+   "concepto": "Beneficios a empleados [sección: Pasivo y capital contable]",
+   "concepto_estandar": "beneficios_a_empleados"
+  },
+  {
+   "concepto": "Capital contable: [sección: Pasivo y capital contable > Capital contable]",
+   "concepto_estandar": "encabezado"
+  },
+  {
+   "concepto": "Capital social [sección: Pasivo y capital contable > Capital contable]",
+   "concepto_estandar": "capital_social"
+  },
+  {
+   "concepto": "Cuentas por cobrar - Neto [sección: Activo > Activo circulante]",
+   "concepto_estandar": "cuentas_por_cobrar"
+  },
+  {
+   "concepto": "Cuentas por cobrar a partes relacionadas [sección: Activo > Activo circulante]",
+   "concepto_estandar": "partes_relacionadas_por_cobrar"
+  },
+  {
+   "concepto": "Cuentas por cobrar a partes relacionadas a largo plazo [sección: Activo]",
+   "concepto_estandar": "partes_relacionadas_por_cobrar"
+  },
+  {
+   "concepto": "Cuentas por pagar a partes relacionadas [sección: Pasivo y capital contable > Pasivo circulante]",
+   "concepto_estandar": "partes_relacionadas_por_pagar"
+  },
+  {
+   "concepto": "Cuentas por pagar a proveedores [sección: Pasivo y capital contable > Pasivo circulante]",
+   "concepto_estandar": "proveedores"
+  },
+  {
+   "concepto": "Depósitos en garantía [sección: Activo > Activo circulante]",
+   "concepto_estandar": "otros_activos_circulantes"
+  },
+  {
+   "concepto": "Efectivo y equivalentes de efectivo [sección: Activo > Activo circulante]",
+   "concepto_estandar": "efectivo_y_equivalentes"
+  },
+  {
+   "concepto": "Gastos acumulados y otros pasivos [sección: Pasivo y capital contable > Pasivo circulante]",
+   "concepto_estandar": "otros_pasivos"
+  },
+  {
+   "concepto": "Impuestos a la utilidad diferidos [sección: Activo]",
+   "concepto_estandar": "impuestos_diferidos_activo"
+  },
+  {
+   "concepto": "Impuestos por pagar [sección: Pasivo y capital contable > Pasivo circulante]",
+   "concepto_estandar": "impuestos_por_pagar"
+  },
+  {
+   "concepto": "Instrumentos financieros derivados [sección: Activo > Activo circulante]",
+   "concepto_estandar": "instrumentos_financieros_derivados"
+  },
+  {
+   "concepto": "Instrumentos financieros derivados [sección: Pasivo y capital contable > Pasivo circulante]",
+   "concepto_estandar": "instrumentos_financieros_derivados"
+  },
+  {
+   "concepto": "Inventarios - Neto [sección: Activo > Activo circulante]",
+   "concepto_estandar": "inventarios"
+  },
+  {
+   "concepto": "Inversiones en subsidiarias y negocio conjunto [sección: Activo]",
+   "concepto_estandar": "inversiones_permanentes"
+  },
+  {
+   "concepto": "Otros activos [sección: Activo]",
+   "concepto_estandar": "intangibles_y_otros_activos"
+  },
+  {
+   "concepto": "Pagos anticipados [sección: Activo > Activo circulante]",
+   "concepto_estandar": "pagos_anticipados"
+  },
+  {
+   "concepto": "Participación de los trabajadores en las utilidades [sección: Pasivo y capital contable > Pasivo circulante]",
+   "concepto_estandar": "beneficios_a_empleados"
+  },
+  {
+   "concepto": "Participación de los trabajadores en las utilidades diferida [sección: Activo]",
+   "concepto_estandar": "impuestos_diferidos_activo"
+  },
+  {
+   "concepto": "Participación de los trabajadores en las utilidades diferida [sección: Pasivo y capital contable]",
+   "concepto_estandar": "beneficios_a_empleados"
+  },
+  {
+   "concepto": "Pasivo circulante: [sección: Pasivo y capital contable > Pasivo circulante]",
+   "concepto_estandar": "encabezado"
+  },
+  {
+   "concepto": "Pasivo y capital contable [sección: Pasivo y capital contable]",
+   "concepto_estandar": "encabezado"
+  },
+  {
+   "concepto": "Prima en emisión de acciones [sección: Pasivo y capital contable > Capital contable]",
+   "concepto_estandar": "reservas_y_primas"
+  },
+  {
+   "concepto": "Propiedades, planta y equipo - Neto [sección: Activo]",
+   "concepto_estandar": "propiedades_planta_y_equipo"
+  },
+  {
+   "concepto": "Préstamos de instituciones financieras [sección: Pasivo y capital contable > Pasivo circulante]",
+   "concepto_estandar": "pasivo_bancario"
+  },
+  {
+   "concepto": "Reserva legal [sección: Pasivo y capital contable > Capital contable]",
+   "concepto_estandar": "reservas_y_primas"
+  },
+  {
+   "concepto": "Total Activo [sección: Activo]",
+   "concepto_estandar": "total_activo"
+  },
+  {
+   "concepto": "Total Activo circulante [sección: Activo > Activo circulante]",
+   "concepto_estandar": "total_activo_circulante"
+  },
+  {
+   "concepto": "Total Pasivo circulante [sección: Pasivo y capital contable > Pasivo circulante]",
+   "concepto_estandar": "total_pasivo_circulante"
+  },
+  {
+   "concepto": "Total Pasivo y capital contable [sección: Pasivo y capital contable]",
+   "concepto_estandar": "total_pasivo_y_capital"
+  },
+  {
+   "concepto": "Total del capital contable [sección: Pasivo y capital contable > Capital contable]",
+   "concepto_estandar": "total_capital"
+  },
+  {
+   "concepto": "Total pasivo [sección: Pasivo y capital contable]",
+   "concepto_estandar": "total_pasivo"
+  },
+  {
+   "concepto": "Utilidades retenidas [sección: Pasivo y capital contable > Capital contable]",
+   "concepto_estandar": "resultados_acumulados"
+  },
+  {
+   "concepto": "Valuación de instrumentos financieros derivados [sección: Pasivo y capital contable > Capital contable]",
+   "concepto_estandar": "otras_partidas_de_capital"
+  }
+ ]
+}
