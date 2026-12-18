@@ -79,3 +79,52 @@ def test_unresolved_total_is_flagged_not_filled() -> None:
     assert statement.cells.iloc[2]["valor"] == 999_999
     assert not statement.cells["corregido"].any()
     assert len(report.identidades_fallidas) == 1
+
+
+def test_single_confusable_digit_is_corrected() -> None:
+    """108,000 debía ser 106,000 (8 por 6) y es la única corrección de un dígito que cuadra."""
+    statement = _statement(
+        [
+            ("Terrenos", "108,000", False),
+            ("Edificios", "202,000", False),
+            ("Total", "308,000", True),
+        ]
+    )
+    report = validate(statement, "sintetico")
+    first = statement.cells.iloc[0]
+    assert first["valor"] == 106_000
+    assert first["metodo_correccion"] == "confusion_ocr"
+    assert (statement.cells["validacion"] == VALIDATED).all()
+    assert [c.despues for c in report.correcciones] == [106_000]
+
+
+def test_ambiguous_confusable_digit_is_not_guessed() -> None:
+    """Si dos correcciones de un dígito cuadran, el código no elige ninguna."""
+    statement = _statement(
+        [
+            ("Terrenos", "108,000", False),
+            ("Edificios", "200,000", False),
+            ("Total", "300,000", True),
+        ]
+    )
+    report = validate(statement, "sintetico")
+    assert statement.cells.iloc[0]["valor"] == 108_000
+    assert statement.cells.iloc[2]["validacion"] == FAILED
+    assert report.correcciones == []
+
+
+def test_global_balance_uses_absolute_tolerance() -> None:
+    """Una diferencia de 600 en totales de cientos de millones no cuadra (sin rtol)."""
+    statement = _statement(
+        [
+            ("Caja", "262,169,762", False),
+            ("Bancos", "1", False),
+            ("Total Activo", "262,169,763", True),
+            ("Proveedores", "262,169,162", False),
+            ("Acreedores", "1", False),
+            ("Total Pasivo", "262,169,163", True),
+        ]
+    )
+    statement.rows["seccion"] = ["Activo"] * 3 + ["Pasivo"] * 3
+    report = validate(statement, "sintetico")
+    assert report.cuadre_global == "2019: NO cuadra"

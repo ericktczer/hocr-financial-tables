@@ -195,3 +195,44 @@ def resolve_combinations(candidate_lists: list[tuple[float, ...]], limit: int = 
         Tuplas con un valor por token, en el orden del producto cartesiano.
     """
     yield from itertools.islice(itertools.product(*candidate_lists), limit)
+
+
+# Pares de dígitos que el OCR confunde por su forma (trazos cerrados o curvas
+# parecidas en tipografías impresas). Es conocimiento general del OCR, no de un
+# archivo: sirve para decidir si una corrección es plausible como error de lectura.
+OCR_DIGIT_CONFUSIONS = frozenset(
+    frozenset(pair) for pair in ("06", "08", "09", "17", "38", "56", "58", "68", "89")
+)
+
+
+def confusable_readings(value: float, decimals: int = 0) -> tuple[float, ...]:
+    """Valores que difieren de ``value`` en un dígito confundible por el OCR.
+
+    Args:
+        value: Monto leído (con su signo).
+        decimals: Decimales del documento.
+
+    Returns:
+        Las lecturas alternativas, con el mismo signo, sin repetir el original.
+    """
+    digits = f"{abs(value):.{decimals}f}".replace(".", "")
+    sign = -1.0 if value < 0 else 1.0
+    readings = []
+    for position, digit in enumerate(digits):
+        for pair in OCR_DIGIT_CONFUSIONS:
+            if digit not in pair:
+                continue
+            (other,) = pair - {digit}
+            if position == 0 and other == "0" and len(digits) > 1:
+                continue  # Un cero a la izquierda no se imprime: no es una lectura.
+            swapped = digits[:position] + other + digits[position + 1 :]
+            readings.append(sign * int(swapped) / 10**decimals)
+    return tuple(dict.fromkeys(readings))
+
+
+def is_plausible_misreading(read: float, proposed: float, decimals: int = 0) -> bool:
+    """¿Se explica ``proposed`` como un dígito confundido al leer ``read``?"""
+    tolerance = 0.5 / 10**decimals
+    return any(
+        abs(proposed - reading) < tolerance for reading in confusable_readings(read, decimals)
+    )

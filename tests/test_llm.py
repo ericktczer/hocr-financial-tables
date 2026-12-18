@@ -9,10 +9,14 @@ from tests.test_validation import _statement
 
 
 def _broken_statement():
-    """El OCR leyó 105,000 donde el PDF dice 100,000; no hay lecturas ambiguas."""
+    """El OCR leyó 108,000 donde el PDF dice 100,000 (8 por 0).
+
+    La corrección de un dígito es ambigua: 108,000 → 100,000 o el total
+    300,000 → 308,000 cuadran igual, así que el código no elige y pregunta.
+    """
     return _statement(
         [
-            ("Terrenos", "105,000", False),
+            ("Terrenos", "108,000", False),
             ("Edificios", "200,000", False),
             ("Total", "300,000", True),
         ]
@@ -20,14 +24,14 @@ def _broken_statement():
 
 
 def test_llm_proposal_is_accepted_only_after_revalidation() -> None:
-    """Una propuesta que hace cuadrar la identidad se acepta y queda marcada 'llm'."""
+    """Una propuesta plausible que hace cuadrar la identidad se acepta como 'llm'."""
     calls = []
 
     def reviewer(tokens, context):
         calls.append((tokens, context))
         return BlockCorrection(
             correcciones=[
-                ValueProposal(indice=0, valor_propuesto=100_000, justificacion="5 leído por 0")
+                ValueProposal(indice=0, valor_propuesto=100_000, justificacion="8 leído por 0")
             ]
         )
 
@@ -36,7 +40,9 @@ def test_llm_proposal_is_accepted_only_after_revalidation() -> None:
 
     assert len(calls) == 1
     # Solo se envía el bloque (2 montos + total), con texto OCR y coordenadas.
-    assert [token.texto_ocr for token in calls[0][0]] == ["105,000", "200,000", "300,000"]
+    assert [token.texto_ocr for token in calls[0][0]] == ["108,000", "200,000", "300,000"]
+    # La aritmética la hace el código y va en el contexto.
+    assert "diferencia (total menos suma) = -8,000.00" in calls[0][1]
     first = statement.cells.iloc[0]
     assert first["valor"] == 100_000
     assert first["metodo_correccion"] == "llm"
@@ -44,21 +50,45 @@ def test_llm_proposal_is_accepted_only_after_revalidation() -> None:
     assert "ACEPTADA" in report.llm_revisiones[0]
 
 
-def test_llm_proposal_that_does_not_balance_is_rejected() -> None:
-    """El LLM nunca tiene la última palabra: si su propuesta no cuadra, se descarta."""
+def test_llm_proposal_that_balances_but_is_implausible_is_rejected() -> None:
+    """Cuadrar no basta: 200,000 → 192,000 cuadra, pero no es un dígito confundido.
+
+    Es el caso real de la demo: Gemini propuso cambiar un monto correcto por la
+    diferencia exacta.
+    """
 
     def reviewer(tokens, context):
         return BlockCorrection(
-            correcciones=[ValueProposal(indice=0, valor_propuesto=90_000, justificacion="?")]
+            correcciones=[ValueProposal(indice=1, valor_propuesto=192_000, justificacion="?")]
         )
 
     statement = _broken_statement()
     report = validate(statement, "sintetico", reviewer=reviewer)
 
-    assert statement.cells.iloc[0]["valor"] == 105_000
+    assert statement.cells.iloc[1]["valor"] == 200_000
+    assert statement.cells.iloc[1]["metodo_correccion"] == "llm_rechazado"
+    assert statement.cells.iloc[2]["validacion"] == FAILED
+    assert "no es una confusión de dígitos plausible" in report.llm_revisiones[0]
+
+
+def test_llm_proposal_that_does_not_balance_is_rejected() -> None:
+    """El LLM nunca tiene la última palabra: si su propuesta no cuadra, se descarta.
+
+    108,000 → 106,000 es un dígito confundible (8 por 6), pero no cuadra.
+    """
+
+    def reviewer(tokens, context):
+        return BlockCorrection(
+            correcciones=[ValueProposal(indice=0, valor_propuesto=106_000, justificacion="?")]
+        )
+
+    statement = _broken_statement()
+    report = validate(statement, "sintetico", reviewer=reviewer)
+
+    assert statement.cells.iloc[0]["valor"] == 108_000
     assert statement.cells.iloc[0]["metodo_correccion"] == "llm_rechazado"
     assert statement.cells.iloc[2]["validacion"] == FAILED
-    assert "RECHAZADA" in report.llm_revisiones[0]
+    assert "no cuadra al re-validar" in report.llm_revisiones[0]
 
 
 def test_llm_is_not_called_when_everything_balances() -> None:

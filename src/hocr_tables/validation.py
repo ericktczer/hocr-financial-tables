@@ -14,10 +14,23 @@ Identidades que se verifican:
 * **Regla 2, cuadre global:** total del activo = total del pasivo y capital,
   cuando el documento trae ambos lados.
 
-Autocorrección: si un bloque no cuadra y contiene montos con varias lecturas
-(``ambiguo``), se prueban las combinaciones de lecturas y se acepta la primera
-que cuadra, priorizando la que cambia menos montos. Lo que no se resuelve
-queda como ``no_cuadra``; nunca se rellena.
+Autocorrección, en este orden (cada paso solo si el anterior no cuadra):
+
+1. **Checksum** (``checksum``): si el bloque contiene montos con varias
+   lecturas (``ambiguo``), se prueban las combinaciones y se acepta la que
+   cuadra cambiando menos montos.
+2. **Confusión de dígitos** (``confusion_ocr``): se prueba cambiar un dígito
+   de un monto no validado por otro que el OCR suele confundir (6↔8, 1↔7, …)
+   y se revalida el documento completo. Se aplica solo si exactamente **una**
+   de esas correcciones deja **todas** las identidades cuadrando: un subtotal
+   mal leído rompe su suma y la de su total padre, y arreglar solo la primera
+   puede elegir el monto equivocado. Si hay varias, el código no elige.
+3. **Revisor LLM** (``llm``, opcional): desempata los casos sin solución única.
+   Su propuesta se acepta solo si cuadra **y** es una confusión de dígitos
+   plausible respecto a lo que leyó el OCR. Con una sola identidad, cualquier
+   monto ajustado por la diferencia la hace cuadrar: cuadrar no basta.
+
+Lo que no se resuelve queda como ``no_cuadra``; nunca se rellena.
 """
 
 from __future__ import annotations
@@ -26,13 +39,14 @@ import itertools
 import logging
 import re
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 from hocr_tables.structure import Statement
+from hocr_tables.tokens import confusable_readings, is_plausible_misreading
 
 logger = logging.getLogger(__name__)
 
@@ -40,6 +54,7 @@ VALIDATED = "validado"
 FAILED = "no_cuadra"
 UNCHECKED = "sin_validar"
 MAX_COMBINATIONS = 4096
+MAX_CONFUSION_TRIALS = 600  # Revalidaciones completas, como máximo, en la búsqueda.
 LLM_WINDOW = 12  # Montos de arriba que se mandan al revisor LLM, como máximo.
 
 _ASSETS_RE = re.compile(r"^activo", re.IGNORECASE)
@@ -72,6 +87,9 @@ class ValidationReport:
     correcciones: list[Correction] = field(default_factory=list)
     ambiguos_resueltos: list[str] = field(default_factory=list)
     llm_revisiones: list[str] = field(default_factory=list)
+    # Faltantes (total menos suma) de las identidades que no cuadran, para
+    # descartar rápido correcciones que no pueden arreglarlas. No se publica.
+    faltantes: list[float] = field(default_factory=list, repr=False)
     cuadre_global: str = "no aplica"
 
     @property
@@ -126,37 +144,32 @@ def validate(
     file_name: str = "",
     reviewer: Callable[[list, str], object] | None = None,
 ) -> ValidationReport:
-    """Valida el estado y aplica autocorrecciones in situ.
+    """Valida el estado y aplica autocorrecciones.
 
-    Agrega a ``statement.cells`` las columnas ``validacion``, ``corregido`` y
-    ``metodo_correccion``.
+    Deja en ``statement.cells`` (que puede ser un DataFrame nuevo) las columnas
+    ``valor_original``, ``validacion``, ``corregido`` y ``metodo_correccion``.
 
     Args:
         statement: Salida de F5.
         file_name: Nombre del archivo, para el reporte.
         reviewer: Revisor opcional (``llm.review_block``) que se invoca solo con
-            los bloques que no cuadran ni con la autocorrección por checksum.
-            Su propuesta se vuelve a validar aquí y solo se acepta si cuadra.
+            los bloques que no se resuelven ni por checksum ni por una
+            confusión de dígitos única. Su propuesta se acepta solo si cuadra
+            y es una confusión de dígitos plausible.
 
     Returns:
         El :class:`ValidationReport` del archivo.
     """
-    cells = statement.cells
-    cells["valor_original"] = cells["valor"]
-    cells["validacion"] = UNCHECKED
-    cells["corregido"] = False
-    cells["metodo_correccion"] = ""
-    report = ValidationReport(
-        archivo=file_name,
-        renglones=len(statement.rows),
-        montos=len(cells),
-        validados=0,
-    )
-    validator = _Validator(statement, report, reviewer)
-    validator.run()
+    original = statement.cells.copy()
+    report = _run(statement, file_name, reviewer=None)
+    if report.identidades_fallidas:
+        fix = _unique_confusion_fix(statement, original, report)
+        if fix is not None:
+            report = _apply_confusion_fix(statement, original, file_name, fix)
+        elif reviewer is not None:
+            statement.cells = original.copy()
+            report = _run(statement, file_name, reviewer)
 
-    report.validados = int((cells["validacion"] == VALIDATED).sum())
-    report.cuadre_global = _global_balance(statement, report)
     logger.info(
         "%s: %.1f %% de montos validados, %d correcciones, %d pendientes",
         file_name,
@@ -173,6 +186,103 @@ def write_report(report: ValidationReport, path: str | Path) -> Path:
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(report.to_markdown(), encoding="utf-8")
     return output
+
+
+def _run(
+    statement: Statement, file_name: str, reviewer: Callable[[list, str], object] | None
+) -> ValidationReport:
+    """Una pasada de validación sobre ``statement.cells`` (checksum y, si hay, LLM)."""
+    cells = statement.cells
+    cells["valor_original"] = cells["valor"]
+    cells["validacion"] = UNCHECKED
+    cells["corregido"] = False
+    cells["metodo_correccion"] = ""
+    report = ValidationReport(
+        archivo=file_name,
+        renglones=len(statement.rows),
+        montos=len(cells),
+        validados=0,
+    )
+    _Validator(statement, report, reviewer).run()
+    report.cuadre_global = _global_balance(statement, report)
+    report.validados = int((cells["validacion"] == VALIDATED).sum())
+    return report
+
+
+def _unique_confusion_fix(
+    statement: Statement, original: pd.DataFrame, report: ValidationReport
+) -> tuple[int, float] | None:
+    """Busca la única corrección de un dígito que hace cuadrar todo el documento.
+
+    Solo se prueban montos que la primera pasada no pudo validar, y solo las
+    lecturas cuyo cambio coincide (en valor absoluto) con el faltante de alguna
+    identidad que no cuadra: las demás no pueden arreglar nada. Las que pasan
+    ese filtro se revalidan con el documento completo.
+
+    Returns:
+        ``(índice_de_celda, valor_corregido)`` o ``None`` si no hay solución
+        o hay más de una.
+    """
+    file_name = report.archivo
+    gaps = np.abs(np.asarray(report.faltantes, dtype=float))
+    tolerance = statement.tolerance + 1e-6
+    unvalidated = statement.cells.index[statement.cells["validacion"] != VALIDATED]
+    trials = [
+        (cell, reading)
+        for cell in unvalidated
+        for reading in confusable_readings(original.at[cell, "valor"], statement.decimals)
+        if (np.abs(gaps - abs(reading - original.at[cell, "valor"])) <= tolerance).any()
+    ]
+    if len(trials) > MAX_CONFUSION_TRIALS:
+        logger.info("%s: %d correcciones posibles; se omite la búsqueda", file_name, len(trials))
+        return None
+
+    solutions = []
+    for cell, reading in trials:
+        cells = original.copy()
+        cells.at[cell, "valor"] = reading
+        cells.at[cell, "candidatas"] = (reading,)
+        cells.at[cell, "ambiguo"] = False
+        trial = replace(statement, rows=statement.rows.copy(), cells=cells)
+        if not _run(trial, file_name, reviewer=None).identidades_fallidas:
+            solutions.append((cell, reading))
+    if len(solutions) > 1:
+        logger.info(
+            "%s: %d correcciones de un dígito cuadran el documento; no se elige ninguna",
+            file_name,
+            len(solutions),
+        )
+    return solutions[0] if len(solutions) == 1 else None
+
+
+def _apply_confusion_fix(
+    statement: Statement, original: pd.DataFrame, file_name: str, fix: tuple[int, float]
+) -> ValidationReport:
+    """Aplica la corrección única, revalida y la registra en el reporte."""
+    cell, reading = fix
+    read_value = original.at[cell, "valor"]
+    cells = original.copy()
+    cells.at[cell, "valor"] = reading
+    cells.at[cell, "candidatas"] = (reading,)
+    cells.at[cell, "ambiguo"] = False
+    statement.cells = cells
+    report = _run(statement, file_name, reviewer=None)
+    cells.at[cell, "valor_original"] = read_value
+    cells.at[cell, "corregido"] = True
+    cells.at[cell, "metodo_correccion"] = "confusion_ocr"
+    concept = statement.rows.set_index("row_id").at[cells.at[cell, "row_id"], "concepto"]
+    report.correcciones.append(
+        Correction(
+            concepto=concept,
+            columna=cells.at[cell, "columna"],
+            valor_raw=cells.at[cell, "valor_raw"],
+            antes=read_value,
+            despues=reading,
+            metodo="confusion_ocr",
+            identidad="única corrección de un dígito confundible que cuadra todo el documento",
+        )
+    )
+    return report
 
 
 @dataclass
@@ -243,6 +353,11 @@ class _Validator:
             if size:
                 return size
         if self.cells.at[total.cell, "validacion"] != VALIDATED:
+            total_value = float(total.candidates[0])
+            self.report.faltantes += [
+                total_value - sum(entry.sign * entry.candidates[0] for entry in stack[-size:])
+                for size in range(2, len(stack) + 1)
+            ]
             self._fail(
                 total, f"{row['concepto']} [{column}]: no es la suma de los montos de arriba"
             )
@@ -374,6 +489,26 @@ class _Validator:
             return 0
 
         proposed = {item.indice: item for item in proposal.correcciones}
+        implausible = [
+            index
+            for index, item in proposed.items()
+            if index >= len(entries)
+            or not is_plausible_misreading(
+                entries[index].candidates[0], item.valor_propuesto, self.statement.decimals
+            )
+        ]
+        if implausible:
+            for index in implausible:
+                if index < len(entries):
+                    self.cells.at[entries[index].cell, "metodo_correccion"] = "llm_rechazado"
+            details = "; ".join(
+                f"{proposed[i].valor_propuesto:,.2f} (índice {i})" for i in implausible
+            )
+            self.report.llm_revisiones.append(
+                f"{identity}: propuesta RECHAZADA, no es una confusión de dígitos plausible "
+                f"respecto al texto OCR ({details})"
+            )
+            return 0
         revised = [
             _Entry(entry.cell, (proposed[i].valor_propuesto,), entry.sign)
             if i in proposed
@@ -500,12 +635,14 @@ def _global_balance(statement: Statement, report: ValidationReport) -> str:
         if match.empty:
             continue
         other = match.iloc[0]
-        ok = bool(np.isclose(asset["valor"], other["valor"], atol=statement.tolerance))
+        ok = bool(np.isclose(asset["valor"], other["valor"], atol=statement.tolerance, rtol=0))
         identity = (
             f"Cuadre global [{asset['columna']}]: {assets.iloc[-1]['concepto']} "
             f"= {liabilities.iloc[-1]['concepto']} ({asset['valor']:,.2f})"
         )
         (report.identidades_ok if ok else report.identidades_fallidas).append(identity)
+        if not ok:
+            report.faltantes.append(asset["valor"] - other["valor"])
         if ok:
             cells.loc[[asset.name, other.name], "validacion"] = VALIDATED
         results.append(f"{asset['columna']}: {'cuadra' if ok else 'NO cuadra'}")

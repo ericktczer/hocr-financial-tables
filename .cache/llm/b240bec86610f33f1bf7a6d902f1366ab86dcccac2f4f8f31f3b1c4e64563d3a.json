@@ -1,0 +1,10 @@
+{
+ "correcciones": [
+  {
+   "indice": 0,
+   "valor_propuesto": 95606.0,
+   "justificacion": "Para k=7 la diferencia es exactamente 6,000. El OCR leyó 101,606, lo cual pudo ser un error de lectura donde un 9 se confundió con un 1 o hubo una alteración de 6,000 unidades en el primer rubro."
+  }
+ ],
+ "comentario": "Se corrigió el índice 0 restando 6,000 para que la suma de los 7 elementos coincida exactamente con el total del activo circulante de 5,611,010."
+}
