@@ -9,5 +9,5 @@ __pycache__/
 .env
 
 # Material de trabajo que no forma parte de la entrega
-PLAN_CLAUDE_CODE.md
 referencia/
+PLAN_CLAUDE_CODE.md

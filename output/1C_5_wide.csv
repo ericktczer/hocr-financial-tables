@@ -1,0 +1,39 @@
+﻿panel,seccion,concepto,nivel,es_total,nota,2019,2018
+principal,Activo,Activo,0,False,,,
+principal,Activo > Activo circulante,Activo circulante:,0,False,,,
+principal,Activo > Activo circulante,Efectivo y equivalentes de efectivo,1,False,,101606,241839
+principal,Activo > Activo circulante,Cuentas por cobrar - Neto,1,False,,2996485,3075942
+principal,Activo > Activo circulante,Cuentas por cobrar a partes relacionadas,1,False,,62865,36741
+principal,Activo > Activo circulante,Inventarios - Neto,1,False,,2155760,1935015
+principal,Activo > Activo circulante,Pagos anticipados,1,False,,17289,14759
+principal,Activo > Activo circulante,Instrumentos financieros derivados,1,False,,183424,70118
+principal,Activo > Activo circulante,Depósitos en garantía,1,False,,93581,140195
+principal,Activo > Activo circulante,Total Activo circulante,0,True,,5611010,5514609
+principal,Activo,"Propiedades, planta y equipo - Neto",0,False,,1270564,1150713
+principal,Activo,Inversiones en subsidiarias y negocio conjunto,0,False,,225899,190646
+principal,Activo,Cuentas por cobrar a partes relacionadas a largo plazo,0,False,,15806,
+principal,Activo,Impuestos a la utilidad diferidos,0,False,,2469,86495
+principal,Activo,Participación de los trabajadores en las utilidades diferida,0,False,,,12194
+principal,Activo,Otros activos,0,False,,1224,1617
+principal,Activo,Total Activo,0,True,,7126972,6956274
+principal,Pasivo y capital contable,Pasivo y capital contable,0,False,,,
+principal,Pasivo y capital contable > Pasivo circulante,Pasivo circulante:,0,False,,,
+principal,Pasivo y capital contable > Pasivo circulante,Préstamos de instituciones financieras,1,False,,3622989,2848131
+principal,Pasivo y capital contable > Pasivo circulante,Cuentas por pagar a proveedores,1,False,,102857,144430
+principal,Pasivo y capital contable > Pasivo circulante,Cuentas por pagar a partes relacionadas,1,False,,120517,492823
+principal,Pasivo y capital contable > Pasivo circulante,Gastos acumulados y otros pasivos,1,False,,201935,260942
+principal,Pasivo y capital contable > Pasivo circulante,Impuestos por pagar,1,False,,520000,627320
+principal,Pasivo y capital contable > Pasivo circulante,Participación de los trabajadores en las utilidades,1,False,,142264,166380
+principal,Pasivo y capital contable > Pasivo circulante,Instrumentos financieros derivados,1,False,,58955,1245
+principal,Pasivo y capital contable > Pasivo circulante,Total Pasivo circulante,0,True,,4769517,4541271
+principal,Pasivo y capital contable,Participación de los trabajadores en las utilidades diferida,0,False,,13403,
+principal,Pasivo y capital contable,Beneficios a empleados,0,False,,95070,84021
+principal,Pasivo y capital contable,Total pasivo,2,True,,4877990,4625292
+principal,Pasivo y capital contable > Capital contable,Capital contable:,0,False,,,
+principal,Pasivo y capital contable > Capital contable,Capital social,1,False,,1096295,1096295
+principal,Pasivo y capital contable > Capital contable,Prima en emisión de acciones,1,False,,56553,56553
+principal,Pasivo y capital contable > Capital contable,Reserva legal,1,False,,80758,80758
+principal,Pasivo y capital contable > Capital contable,Utilidades retenidas,1,False,,1072895,1075240
+principal,Pasivo y capital contable > Capital contable,Valuación de instrumentos financieros derivados,1,False,,-57519,22136
+principal,Pasivo y capital contable > Capital contable,Total del capital contable,2,True,,2248982,2330982
+principal,Pasivo y capital contable,Total Pasivo y capital contable,0,True,,7126972,6956274

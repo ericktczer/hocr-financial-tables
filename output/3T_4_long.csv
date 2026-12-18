@@ -1,0 +1,49 @@
+﻿archivo,panel,seccion,concepto,nivel,es_total,nota,columna,valor,valor_raw,corregido,metodo_correccion,validacion,bbox
+3T_4.hocr,principal,ACTIVO > Activo Circulante,"Efectivo, equivalentes de efectivo y efectivo restringido",1,False,,2020,2667111,2.667 111,False,,validado,1707 742 1842 768
+3T_4.hocr,principal,ACTIVO > Activo Circulante,"Efectivo, equivalentes de efectivo y efectivo restringido",1,False,,2019,748088,748 088,False,,validado,2056 745 2166 768
+3T_4.hocr,principal,ACTIVO > Activo Circulante,Clientes,1,False,(Nota 4),2020,4580252,4 580 252,False,,validado,1706 830 1842 852
+3T_4.hocr,principal,ACTIVO > Activo Circulante,Clientes,1,False,(Nota 4),2019,7005560,7 005.560,False,,validado,2030 832 2166 854
+3T_4.hocr,principal,ACTIVO > Activo Circulante,Partes Relacionadas,1,False,(Nota 8),2020,63900381,63 900 381,False,,validado,1690 872 1841 895
+3T_4.hocr,principal,ACTIVO > Activo Circulante,Partes Relacionadas,1,False,(Nota 8),2019,69902517,69 902 517,False,,validado,2013 874 2164 899
+3T_4.hocr,principal,ACTIVO > Activo Circulante,Impuetos por recuperar,1,False,(Nota 5),2020,13187766,13 187 766,False,,validado,1690 915 1840 940
+3T_4.hocr,principal,ACTIVO > Activo Circulante,Impuetos por recuperar,1,False,(Nota 5),2019,14581528,14 581 528,False,,validado,2012 917 2164 940
+3T_4.hocr,principal,ACTIVO > Activo Circulante,Inventarios,1,False,(Nota 6),2020,72003667,72 003 667,False,,validado,1688 959 1840 981
+3T_4.hocr,principal,ACTIVO > Activo Circulante,Inventarios,1,False,(Nota 6),2019,44713081,44 713 081,False,,validado,2010 961 2163 983
+3T_4.hocr,principal,ACTIVO > Activo Circulante,Pagos anticipados,1,False,,2020,9342890,9 342 890,False,,validado,1703 1002 1840 1025
+3T_4.hocr,principal,ACTIVO > Activo Circulante,Pagos anticipados,1,False,,2019,3288235,3 288 235,False,,validado,2027 1003 2163 1026
+3T_4.hocr,principal,ACTIVO > Activo Circulante,Otros Activos a corto plazo,1,False,,2020,16331464,16 331464,False,,validado,1689 1045 1842 1069
+3T_4.hocr,principal,ACTIVO > Activo Circulante,Otros Activos a corto plazo,1,False,,2019,8479922,8 479 922,False,,validado,2027 1047 2162 1069
+3T_4.hocr,principal,ACTIVO > Activo Circulante,Total de Activo Circulante,1,True,,2020,182013531,182 013 531,False,,validado,1672 1108 1839 1129
+3T_4.hocr,principal,ACTIVO > Activo Circulante,Total de Activo Circulante,1,True,,2019,148718931,148 718 931,False,,validado,1994 1109 2162 1131
+3T_4.hocr,principal,ACTIVO > Activo Largo Plazo,Otros activos intangibles,1,False,,2020,70553458,70 553 458,False,,validado,1687 1237 1839 1260
+3T_4.hocr,principal,ACTIVO > Activo Largo Plazo,Otros activos intangibles,1,False,,2019,82151245,82 151 245,False,,validado,2010 1238 2161 1261
+3T_4.hocr,principal,ACTIVO > Activo Largo Plazo,Impuesto a la utilidad diferido,1,False,(Nota 10),2020,20369394,20 369 394,False,,validado,1687 1285 1839 1307
+3T_4.hocr,principal,ACTIVO > Activo Largo Plazo,Impuesto a la utilidad diferido,1,False,(Nota 10),2019,20892643,20 892 643,False,,validado,2009 1285 2162 1308
+3T_4.hocr,principal,ACTIVO > Activo Largo Plazo,Total de Activo a Largo Plazo,1,True,,2020,90922852,90 922 852,False,,validado,1685 1395 1837 1417
+3T_4.hocr,principal,ACTIVO > Activo Largo Plazo,Total de Activo a Largo Plazo,1,True,,2019,103043888,103 043 888,False,,validado,1991 1397 2160 1418
+3T_4.hocr,principal,"ACTIVO > PROPIEDAD, PLANTA Y EQUIPO",Terrenos,1,False,,2020,39561272,39 561 272,False,,validado,1683 1575 1835 1597
+3T_4.hocr,principal,"ACTIVO > PROPIEDAD, PLANTA Y EQUIPO",Terrenos,1,False,,2019,39561272,39 561 272,False,,validado,2006 1575 2159 1600
+3T_4.hocr,principal,"ACTIVO > PROPIEDAD, PLANTA Y EQUIPO",Edificios,1,False,,2020,103752303,103 752 303,False,,validado,1669 1622 1835 1644
+3T_4.hocr,principal,"ACTIVO > PROPIEDAD, PLANTA Y EQUIPO",Edificios,1,False,,2019,104037009,104 037 009,False,,validado,1991 1623 2157 1645
+3T_4.hocr,principal,"ACTIVO > PROPIEDAD, PLANTA Y EQUIPO",Construccion en proceso,1,False,,2020,107429505,107 429 505,False,,validado,1667 1669 1836 1692
+3T_4.hocr,principal,"ACTIVO > PROPIEDAD, PLANTA Y EQUIPO",Construccion en proceso,1,False,,2019,102591195,102 591 195,False,,validado,1989 1670 2159 1693
+3T_4.hocr,principal,"ACTIVO > PROPIEDAD, PLANTA Y EQUIPO",Maquinaria y equipo,1,False,,2020,30691448,30 691 448,False,,validado,1682 1717 1834 1739
+3T_4.hocr,principal,"ACTIVO > PROPIEDAD, PLANTA Y EQUIPO",Maquinaria y equipo,1,False,,2019,30090620,30 090 620,False,,validado,2005 1717 2160 1743
+3T_4.hocr,principal,"ACTIVO > PROPIEDAD, PLANTA Y EQUIPO",Equipo de transporte,1,False,,2020,3339759,3 339 759,False,,validado,1698 1764 1834 1786
+3T_4.hocr,principal,"ACTIVO > PROPIEDAD, PLANTA Y EQUIPO",Equipo de transporte,1,False,,2019,1965387,1965 387,False,,validado,2023 1765 2157 1788
+3T_4.hocr,principal,"ACTIVO > PROPIEDAD, PLANTA Y EQUIPO",Mobiliario y equipo de oficina,1,False,,2020,489997,489 997,False,,validado,1722 1811 1835 1833
+3T_4.hocr,principal,"ACTIVO > PROPIEDAD, PLANTA Y EQUIPO",Mobiliario y equipo de oficina,1,False,,2019,593815,593 815,False,,validado,2047 1810 2158 1835
+3T_4.hocr,principal,"ACTIVO > PROPIEDAD, PLANTA Y EQUIPO",Equipo de cómputo,1,False,,2020,386640,386 640,False,,validado,1722 1856 1833 1879
+3T_4.hocr,principal,"ACTIVO > PROPIEDAD, PLANTA Y EQUIPO",Equipo de cómputo,1,False,,2019,360595,360.595,False,,validado,2046 1858 2156 1881
+3T_4.hocr,principal,"ACTIVO > PROPIEDAD, PLANTA Y EQUIPO",Herramientas,1,False,,2020,0,0-,False,,validado,1775 1906 1793 1928
+3T_4.hocr,principal,"ACTIVO > PROPIEDAD, PLANTA Y EQUIPO",Herramientas,1,False,,2019,84539,84 539,False,,validado,2064 1907 2156 1929
+3T_4.hocr,principal,"ACTIVO > PROPIEDAD, PLANTA Y EQUIPO",Gastos de Instalacion,1,False,,2020,14661316,14 661 316,False,,validado,1683 1953 1832 1976
+3T_4.hocr,principal,"ACTIVO > PROPIEDAD, PLANTA Y EQUIPO",Gastos de Instalacion,1,False,,2019,14661316,14 661 316,False,,validado,2005 1954 2156 1976
+3T_4.hocr,principal,"ACTIVO > PROPIEDAD, PLANTA Y EQUIPO","Total PROPIEDAD, PLANTA Y EQUIPO",0,True,,2020,300312240,300 312 240,False,,validado,1663 2001 1833 2023
+3T_4.hocr,principal,"ACTIVO > PROPIEDAD, PLANTA Y EQUIPO","Total PROPIEDAD, PLANTA Y EQUIPO",0,True,,2019,293945748,293 945 748,False,,validado,1986 2001 2156 2024
+3T_4.hocr,principal,ACTIVO,(Menos) Depreciación acumulada,1,False,,2020,48467769,48 467 769,False,,validado,1679 2049 1831 2071
+3T_4.hocr,principal,ACTIVO,(Menos) Depreciación acumulada,1,False,,2019,41987328,41 987 328,False,,validado,2002 2050 2154 2072
+3T_4.hocr,principal,ACTIVO,"Suma Propiedad, Planta y Equipo Neto",1,True,,2020,251844471,251 844 471,False,,validado,1663 2096 1829 2121
+3T_4.hocr,principal,ACTIVO,"Suma Propiedad, Planta y Equipo Neto",1,True,,2019,251958420,251 958 420,False,,validado,1985 2096 2154 2121
+3T_4.hocr,principal,ACTIVO,Total de Activo,0,True,,2020,524780854,524 780 854,False,,validado,1662 2205 1831 2228
+3T_4.hocr,principal,ACTIVO,Total de Activo,0,True,,2019,503721239,503 721 239,False,,validado,1985 2206 2153 2229

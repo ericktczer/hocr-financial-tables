@@ -1,0 +1,30 @@
+﻿panel,seccion,concepto,nivel,es_total,nota,2020,2019
+principal,ACTIVO,ACTIVO,0,False,,,
+principal,ACTIVO > Activo Circulante,Activo Circulante,0,False,,,
+principal,ACTIVO > Activo Circulante,"Efectivo, equivalentes de efectivo y efectivo restringido",1,False,,2667111,748088
+principal,ACTIVO > Activo Circulante,Clientes,1,False,(Nota 4),4580252,7005560
+principal,ACTIVO > Activo Circulante,Partes Relacionadas,1,False,(Nota 8),63900381,69902517
+principal,ACTIVO > Activo Circulante,Impuetos por recuperar,1,False,(Nota 5),13187766,14581528
+principal,ACTIVO > Activo Circulante,Inventarios,1,False,(Nota 6),72003667,44713081
+principal,ACTIVO > Activo Circulante,Pagos anticipados,1,False,,9342890,3288235
+principal,ACTIVO > Activo Circulante,Otros Activos a corto plazo,1,False,,16331464,8479922
+principal,ACTIVO > Activo Circulante,Total de Activo Circulante,1,True,,182013531,148718931
+principal,ACTIVO > Activo Largo Plazo,Activo Largo Plazo,0,False,,,
+principal,ACTIVO > Activo Largo Plazo,Otros activos intangibles,1,False,,70553458,82151245
+principal,ACTIVO > Activo Largo Plazo,Impuesto a la utilidad diferido,1,False,(Nota 10),20369394,20892643
+principal,ACTIVO > Activo Largo Plazo,Total de Activo a Largo Plazo,1,True,,90922852,103043888
+principal,"ACTIVO > PROPIEDAD, PLANTA Y EQUIPO","PROPIEDAD, PLANTA Y EQUIPO",0,False,,,
+principal,"ACTIVO > PROPIEDAD, PLANTA Y EQUIPO",MENOS: DEPRECIACIÓN ACUMULADA,0,False,,,
+principal,"ACTIVO > PROPIEDAD, PLANTA Y EQUIPO",Terrenos,1,False,,39561272,39561272
+principal,"ACTIVO > PROPIEDAD, PLANTA Y EQUIPO",Edificios,1,False,,103752303,104037009
+principal,"ACTIVO > PROPIEDAD, PLANTA Y EQUIPO",Construccion en proceso,1,False,,107429505,102591195
+principal,"ACTIVO > PROPIEDAD, PLANTA Y EQUIPO",Maquinaria y equipo,1,False,,30691448,30090620
+principal,"ACTIVO > PROPIEDAD, PLANTA Y EQUIPO",Equipo de transporte,1,False,,3339759,1965387
+principal,"ACTIVO > PROPIEDAD, PLANTA Y EQUIPO",Mobiliario y equipo de oficina,1,False,,489997,593815
+principal,"ACTIVO > PROPIEDAD, PLANTA Y EQUIPO",Equipo de cómputo,1,False,,386640,360595
+principal,"ACTIVO > PROPIEDAD, PLANTA Y EQUIPO",Herramientas,1,False,,0,84539
+principal,"ACTIVO > PROPIEDAD, PLANTA Y EQUIPO",Gastos de Instalacion,1,False,,14661316,14661316
+principal,"ACTIVO > PROPIEDAD, PLANTA Y EQUIPO","Total PROPIEDAD, PLANTA Y EQUIPO",0,True,,300312240,293945748
+principal,ACTIVO,(Menos) Depreciación acumulada,1,False,,48467769,41987328
+principal,ACTIVO,"Suma Propiedad, Planta y Equipo Neto",1,True,,251844471,251958420
+principal,ACTIVO,Total de Activo,0,True,,524780854,503721239

@@ -1,0 +1,4 @@
+{
+ "correcciones": [],
+ "comentario": "Los montos de los pasivos circulantes (del indice 1 al 7) suman 4561286. El valor leido para el total pasivo circulante es 4541271, lo cual difiere por 20015 unidades y no hay una correccion directa plausible que resuelva exactamente la identidad contable sin alterar multiples montos de forma injustificada."
+}

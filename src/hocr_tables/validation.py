@@ -343,17 +343,33 @@ class _Validator:
             for position, entry in enumerate(entries)
         ]
         subtractions = [str(i) for i, entry in enumerate(window) if entry.sign < 0]
+        # La aritmética la hace el código: el LLM solo juzga qué lectura es plausible.
+        total_value = float(total.candidates[0])
+        difference_lines = []
+        for size in range(2, len(window) + 1):
+            block_sum = sum(entry.sign * entry.candidates[0] for entry in window[-size:])
+            difference_lines.append(
+                f"- k={size} (índices {len(window) - size} a {len(window) - 1}): suma "
+                f"{block_sum:,.2f}, diferencia (total menos suma) = {total_value - block_sum:,.2f}"
+            )
+        differences = "\n".join(difference_lines)
         context = (
             f"El total '{row['concepto']}' (columna {column}, índice {len(window)}) debería "
             f"ser igual a la suma de los últimos k montos anteriores (k ≥ 2, contiguos, "
             f"terminando en el índice {len(window) - 1}), con tolerancia de "
             f"{self.statement.tolerance}. "
             + (f"Los índices {', '.join(subtractions)} se restan. " if subtractions else "")
-            + "Hoy no cuadra con ninguna k."
+            + "Hoy no cuadra con ninguna k. Sumas ya calculadas (son exactas, no las "
+            "recalcules):\n" + differences
         )
         proposal = self.reviewer(tokens, context)
         identity = f"{row['concepto']} [{column}]"
-        if proposal is None or not proposal.correcciones:
+        if proposal is None:
+            self.report.llm_revisiones.append(
+                f"{identity}: el LLM no estuvo disponible (sin API key o falló la llamada)"
+            )
+            return 0
+        if not proposal.correcciones:
             self.report.llm_revisiones.append(f"{identity}: el LLM no propuso corrección")
             return 0
 

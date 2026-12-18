@@ -1,0 +1,64 @@
+﻿archivo,panel,seccion,concepto,nivel,es_total,nota,columna,valor,valor_raw,corregido,metodo_correccion,validacion,bbox
+1C_5.hocr,principal,Activo > Activo circulante,Efectivo y equivalentes de efectivo,1,False,,2019,101606,"101,606",False,,validado,1745 778 1877 806
+1C_5.hocr,principal,Activo > Activo circulante,Efectivo y equivalentes de efectivo,1,False,,2018,241839,"241,839",False,,validado,2120 779 2253 807
+1C_5.hocr,principal,Activo > Activo circulante,Cuentas por cobrar - Neto,1,False,,2019,2996485,"2,996,485",False,,validado,1710 827 1876 856
+1C_5.hocr,principal,Activo > Activo circulante,Cuentas por cobrar - Neto,1,False,,2018,3075942,"3,075,942",False,,validado,2090 826 2253 855
+1C_5.hocr,principal,Activo > Activo circulante,Cuentas por cobrar a partes relacionadas,1,False,,2019,62865,"62,865",False,,validado,1764 875 1877 903
+1C_5.hocr,principal,Activo > Activo circulante,Cuentas por cobrar a partes relacionadas,1,False,,2018,36741,"36,741",False,,validado,2142 875 2252 904
+1C_5.hocr,principal,Activo > Activo circulante,Inventarios - Neto,1,False,,2019,2155760,"2,155,760",False,,validado,1712 922 1878 953
+1C_5.hocr,principal,Activo > Activo circulante,Inventarios - Neto,1,False,,2018,1935015,"1,935,015",False,,validado,2092 923 2253 953
+1C_5.hocr,principal,Activo > Activo circulante,Pagos anticipados,1,False,,2019,17289,"17,289",False,,validado,1766 970 1873 998
+1C_5.hocr,principal,Activo > Activo circulante,Pagos anticipados,1,False,,2018,14759,"14,759",False,,validado,2144 970 2253 997
+1C_5.hocr,principal,Activo > Activo circulante,Instrumentos financieros derivados,1,False,,2019,183424,"183,424",False,,validado,1746 1018 1878 1046
+1C_5.hocr,principal,Activo > Activo circulante,Instrumentos financieros derivados,1,False,,2018,70118,"70,118",False,,validado,2141 1018 2253 1047
+1C_5.hocr,principal,Activo > Activo circulante,Depósitos en garantía,1,False,,2019,93581,"93,581",False,,validado,1763 1066 1875 1094
+1C_5.hocr,principal,Activo > Activo circulante,Depósitos en garantía,1,False,,2018,140195,"140,195",False,,validado,2123 1066 2253 1094
+1C_5.hocr,principal,Activo > Activo circulante,Total Activo circulante,0,True,,2019,5611010,"5,611,010",False,,validado,1712 1115 1877 1144
+1C_5.hocr,principal,Activo > Activo circulante,Total Activo circulante,0,True,,2018,5514609,"5,514,609",False,,validado,2088 1114 2251 1143
+1C_5.hocr,principal,Activo,"Propiedades, planta y equipo - Neto",0,False,,2019,1270564,"1,270,564",False,,validado,1715 1211 1877 1241
+1C_5.hocr,principal,Activo,"Propiedades, planta y equipo - Neto",0,False,,2018,1150713,"1,150,713",False,,validado,2092 1211 2252 1238
+1C_5.hocr,principal,Activo,Inversiones en subsidiarias y negocio conjunto,0,False,,2019,225899,"225,899",False,,validado,1742 1259 1877 1287
+1C_5.hocr,principal,Activo,Inversiones en subsidiarias y negocio conjunto,0,False,,2018,190646,"190,646",False,,validado,2123 1259 2256 1286
+1C_5.hocr,principal,Activo,Cuentas por cobrar a partes relacionadas a largo plazo,0,False,,2019,15806,"15,806",False,,validado,1768 1306 1877 1334
+1C_5.hocr,principal,Activo,Impuestos a la utilidad diferidos,0,False,,2019,2469,"2,469",False,,validado,1783 1355 1877 1382
+1C_5.hocr,principal,Activo,Impuestos a la utilidad diferidos,0,False,,2018,86495,"86,495",False,,validado,2142 1354 2255 1383
+1C_5.hocr,principal,Activo,Participación de los trabajadores en las utilidades diferida,0,False,,2018,12194,"12,194",False,,validado,2144 1402 2254 1429
+1C_5.hocr,principal,Activo,Otros activos,0,False,,2019,1224,"1,224",False,,validado,1787 1450 1878 1479
+1C_5.hocr,principal,Activo,Otros activos,0,False,,2018,1617,"1,617",False,,validado,2164 1449 2253 1478
+1C_5.hocr,principal,Activo,Total Activo,0,True,,2019,7126972,"7,126,972",False,,validado,1711 1546 1875 1574
+1C_5.hocr,principal,Activo,Total Activo,0,True,,2018,6956274,"6,956,274",False,,validado,2090 1545 2254 1573
+1C_5.hocr,principal,Pasivo y capital contable > Pasivo circulante,Préstamos de instituciones financieras,1,False,,2019,3622989,"3,622,989",False,,validado,1711 1736 1874 1764
+1C_5.hocr,principal,Pasivo y capital contable > Pasivo circulante,Préstamos de instituciones financieras,1,False,,2018,2848131,"2,848,131",False,,validado,2088 1736 2252 1766
+1C_5.hocr,principal,Pasivo y capital contable > Pasivo circulante,Cuentas por pagar a proveedores,1,False,,2019,102857,"102,857",False,,validado,1745 1783 1877 1813
+1C_5.hocr,principal,Pasivo y capital contable > Pasivo circulante,Cuentas por pagar a proveedores,1,False,,2018,144430,"144,430",False,,validado,2122 1785 2254 1812
+1C_5.hocr,principal,Pasivo y capital contable > Pasivo circulante,Cuentas por pagar a partes relacionadas,1,False,,2019,120517,"120,517",False,,validado,1745 1833 1875 1860
+1C_5.hocr,principal,Pasivo y capital contable > Pasivo circulante,Cuentas por pagar a partes relacionadas,1,False,,2018,492823,"492,823",False,,validado,2118 1832 2253 1861
+1C_5.hocr,principal,Pasivo y capital contable > Pasivo circulante,Gastos acumulados y otros pasivos,1,False,,2019,201935,"201,935",False,,validado,1742 1880 1875 1908
+1C_5.hocr,principal,Pasivo y capital contable > Pasivo circulante,Gastos acumulados y otros pasivos,1,False,,2018,260942,"260,942",False,,validado,2120 1881 2254 1908
+1C_5.hocr,principal,Pasivo y capital contable > Pasivo circulante,Impuestos por pagar,1,False,,2019,520000,"520,000",False,,validado,1742 1928 1878 1955
+1C_5.hocr,principal,Pasivo y capital contable > Pasivo circulante,Impuestos por pagar,1,False,,2018,627320,"627,320",False,,validado,2120 1929 2256 1956
+1C_5.hocr,principal,Pasivo y capital contable > Pasivo circulante,Participación de los trabajadores en las utilidades,1,False,,2019,142264,"142,264",False,,validado,1746 1977 1877 2007
+1C_5.hocr,principal,Pasivo y capital contable > Pasivo circulante,Participación de los trabajadores en las utilidades,1,False,,2018,166380,166.380,False,,validado,2123 1976 2255 2003
+1C_5.hocr,principal,Pasivo y capital contable > Pasivo circulante,Instrumentos financieros derivados,1,False,,2019,58955,"58,955",False,,validado,1762 2025 1877 2051
+1C_5.hocr,principal,Pasivo y capital contable > Pasivo circulante,Instrumentos financieros derivados,1,False,,2018,1245,"1,245",False,,validado,2164 2025 2254 2053
+1C_5.hocr,principal,Pasivo y capital contable > Pasivo circulante,Total Pasivo circulante,0,True,,2019,4769517,"4,769,517",False,,validado,1710 2070 1876 2100
+1C_5.hocr,principal,Pasivo y capital contable > Pasivo circulante,Total Pasivo circulante,0,True,,2018,4541271,"4,541,271",False,,validado,2087 2073 2252 2101
+1C_5.hocr,principal,Pasivo y capital contable,Participación de los trabajadores en las utilidades diferida,0,False,,2019,13403,"13,403",False,,validado,1767 2169 1876 2198
+1C_5.hocr,principal,Pasivo y capital contable,Beneficios a empleados,0,False,,2019,95070,"95,070",False,,validado,1763 2215 1879 2246
+1C_5.hocr,principal,Pasivo y capital contable,Beneficios a empleados,0,False,,2018,84021,"84,021",False,,validado,2142 2217 2253 2244
+1C_5.hocr,principal,Pasivo y capital contable,Total pasivo,2,True,,2019,4877990,"4,877,990",False,,validado,1709 2313 1878 2341
+1C_5.hocr,principal,Pasivo y capital contable,Total pasivo,2,True,,2018,4625292,"4,625,292",False,,validado,2088 2312 2253 2340
+1C_5.hocr,principal,Pasivo y capital contable > Capital contable,Capital social,1,False,,2019,1096295,"1,096,295",False,,validado,1715 2456 1876 2484
+1C_5.hocr,principal,Pasivo y capital contable > Capital contable,Capital social,1,False,,2018,1096295,"1,096,295",False,,validado,2091 2455 2253 2483
+1C_5.hocr,principal,Pasivo y capital contable > Capital contable,Prima en emisión de acciones,1,False,,2019,56553,"56,553",False,,validado,1763 2503 1877 2533
+1C_5.hocr,principal,Pasivo y capital contable > Capital contable,Prima en emisión de acciones,1,False,,2018,56553,"56,553",False,,validado,2140 2503 2255 2531
+1C_5.hocr,principal,Pasivo y capital contable > Capital contable,Reserva legal,1,False,,2019,80758,"80,758",False,,validado,1764 2552 1876 2580
+1C_5.hocr,principal,Pasivo y capital contable > Capital contable,Reserva legal,1,False,,2018,80758,"80,758",False,,validado,2141 2552 2254 2579
+1C_5.hocr,principal,Pasivo y capital contable > Capital contable,Utilidades retenidas,1,False,,2019,1072895,"1,072,895",False,,validado,1715 2598 1875 2627
+1C_5.hocr,principal,Pasivo y capital contable > Capital contable,Utilidades retenidas,1,False,,2018,1075240,"1,075,240",False,,validado,2091 2596 2256 2630
+1C_5.hocr,principal,Pasivo y capital contable > Capital contable,Valuación de instrumentos financieros derivados,1,False,,2019,-57519,"(57,519)",False,,validado,1749 2646 1891 2680
+1C_5.hocr,principal,Pasivo y capital contable > Capital contable,Valuación de instrumentos financieros derivados,1,False,,2018,22136,"22,136",False,,validado,2140 2647 2255 2674
+1C_5.hocr,principal,Pasivo y capital contable > Capital contable,Total del capital contable,2,True,,2019,2248982,"2,248,982",False,,validado,1711 2696 1876 2725
+1C_5.hocr,principal,Pasivo y capital contable > Capital contable,Total del capital contable,2,True,,2018,2330982,"2,330,982",False,,validado,2089 2695 2253 2725
+1C_5.hocr,principal,Pasivo y capital contable,Total Pasivo y capital contable,0,True,,2019,7126972,"7,126,972",False,,validado,1711 2791 1875 2819
+1C_5.hocr,principal,Pasivo y capital contable,Total Pasivo y capital contable,0,True,,2018,6956274,"6,956,274",False,,validado,2089 2790 2254 2819

@@ -14,6 +14,14 @@
 
 Ninguna.
 
+## Lecturas ambiguas confirmadas por una identidad
+
+Ninguna.
+
+## Revisiones del LLM (solo bloques que no cuadraban)
+
+Ninguna.
+
 ## Pendientes (no cuadran)
 
 Ninguno.

@@ -18,6 +18,10 @@ Ninguna.
 
 - Equipo de transporte [2019]: `1965 387` → 1,965,387.00 (candidatas: 1,965,387, 965,387, 165,387, 195,387, 196,387; identidad: Total PROPIEDAD, PLANTA Y EQUIPO [2019])
 
+## Revisiones del LLM (solo bloques que no cuadraban)
+
+Ninguna.
+
 ## Pendientes (no cuadran)
 
 Ninguno.
