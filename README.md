@@ -120,7 +120,7 @@ aviso y sigue sin LLM.
 **Pruebas**
 
 ```bash
-uv run pytest        # 80 pruebas, ninguna llama a la API (las de punta a punta necesitan data/)
+uv run pytest        # 98 pruebas, ninguna llama a la API (sin data/ corren 54 y se omiten las de punta a punta)
 uv run ruff check .
 ```
 
@@ -262,7 +262,7 @@ data/               # insumos del ejercicio (no versionados)
 output/             # CSV, analíticos, balances.csv y reportes generados
 docs/               # overlays y evidencia de la demo del LLM
 scripts/demo_llm.py # errores de OCR simulados para la demo
-tests/              # 80 pruebas, sin red
+tests/              # 98 pruebas, sin red
 ```
 
 ## 8. Nota de transparencia
@@ -270,4 +270,4 @@ tests/              # 80 pruebas, sin red
 Usé asistentes de IA (Claude Code) durante el desarrollo; revisé y aprobé las decisiones
 de diseño fase por fase. Cada resultado está verificado de tres formas
 independientes: las identidades contables, la comparación celda por celda contra los PDF
-renderizados y 80 pruebas automáticas que no dependen de ninguna API.
+renderizados y 98 pruebas automáticas que no dependen de ninguna API.
